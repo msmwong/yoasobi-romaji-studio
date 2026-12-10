@@ -30,6 +30,14 @@
         <nav class="song-tabs" id="song-tabs" aria-label="Song selection"></nav>
 
         <div class="header-status">
+          <button
+            type="button"
+            id="btn-open-catalog"
+            class="btn btn-soft btn-sm catalog-trigger"
+            title="Browse all YOASOBI Official MVs (/)"
+          >
+            All 37 Official MVs ▾
+          </button>
           <span id="kuromoji-status" class="status-chip status-loading">
             <span class="status-dot"></span>
             <span class="status-label">Loading Kuromoji…</span>
@@ -323,6 +331,33 @@
             Apply &amp; Save Lyrics
           </button>
         </div>
+      </div>
+    </dialog>
+
+    <!-- All YOASOBI Official MVs Catalog Modal -->
+    <dialog id="catalog-modal" class="studio-modal catalog-modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2>YOASOBI Official MV Catalog</h2>
+            <p class="modal-sub" id="catalog-count-label">37 Official Music Videos (2019–2026)</p>
+          </div>
+          <button type="button" id="btn-close-catalog" class="btn btn-ghost btn-sm" aria-label="Close">
+            ✕
+          </button>
+        </div>
+
+        <div class="modal-section">
+          <input
+            id="catalog-search-input"
+            type="search"
+            placeholder="Search by Japanese or Romaji title (e.g. アイドル, Kaibutsu, 2026)…"
+            autocomplete="off"
+          />
+          <div id="catalog-year-filters" class="year-filter-row"></div>
+        </div>
+
+        <div id="catalog-grid" class="catalog-grid"></div>
       </div>
     </dialog>
 

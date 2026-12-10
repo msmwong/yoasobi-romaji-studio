@@ -4,10 +4,9 @@ A Vite + Vanilla JS Karaoke Practice Studio for YOASOBI songs, deployed to GitHu
 
 ## Features
 
-- **Built-in YOASOBI Starter Catalog**:
-  - **群青 (Gunjou)** — `Y4nEEZwckuU`
-  - **夜に駆ける (Yoru ni Kakeru)** — `vEyPvak2K9o` / `hKSMakt2D6Q` / `x8VYWazR5mE`
-  - **HEART BEAT** — `ZSr3P-Rn6x0` / `v_nK4peM1ak` / `OgLdEKnHD2Y`
+- **Complete YOASOBI Official MV Catalog (37 Songs, 2019–2026)**:
+  - Pinned starters: **群青 (Gunjou)** (`Y4nEEZwckuU`), **夜に駆ける (Yoru ni Kakeru)** (`vEyPvak2K9o` / `hKSMakt2D6Q` / `x8VYWazR5mE`), and **HEART BEAT** (`ZSr3P-Rn6x0` / `v_nK4peM1ak` / `OgLdEKnHD2Y`)
+  - Searchable, year-filterable catalog (`All 37 Official MVs` / press `/`) covering every Japanese Official MV from **夜に駆ける** (2019) through **KILLA** (2026), with English Version Official MVs attached as 1-click alternate sources where available.
 - **Dual Media Engine**: YouTube IFrame API embed with instant alternate-video switching + Local MP3 / M4A / WAV / OGG file playback (stays 100% in-browser).
 - **Live Synced Lyrics**: Fetches time-synced LRC directly from [LRCLIB](https://lrclib.net), with built-in LRCLIB search and raw LRC editor.
 - **In-Browser Kuromoji Kanji → Modified Hepburn Romaji**:

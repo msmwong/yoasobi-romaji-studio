@@ -73,3 +73,17 @@ test('LRC parser and serializer round-trip', () => {
   const out = serializeLrc(lines);
   assert.match(out, /\[00:12\.50\] 沈むように溶けてゆくように/);
 });
+
+test('YOASOBI Official MV catalog integrity', async () => {
+  const { SONGS } = await import('../src/songs.js');
+  assert.equal(SONGS.length, 37);
+  const ids = new Set();
+  for (const song of SONGS) {
+    assert.ok(!ids.has(song.id), `Duplicate song id: ${song.id}`);
+    ids.add(song.id);
+    assert.ok(song.youtubeSources.length >= 1, `Missing YouTube source for ${song.id}`);
+    for (const src of song.youtubeSources) {
+      assert.match(src.id, /^[A-Za-z0-9_-]{11}$/, `Invalid YouTube ID ${src.id} on ${song.id}`);
+    }
+  }
+});

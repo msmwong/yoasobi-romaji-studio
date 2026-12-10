@@ -128,6 +128,14 @@ const dom = {
   lrcEditorTextarea: $('lrc-editor-textarea'),
   btnResetCustomLrc: $('btn-reset-custom-lrc'),
   btnApplyLrc: $('btn-apply-lrc'),
+
+  btnOpenCatalog: $('btn-open-catalog'),
+  catalogModal: $('catalog-modal'),
+  btnCloseCatalog: $('btn-close-catalog'),
+  catalogCountLabel: $('catalog-count-label'),
+  catalogSearchInput: $('catalog-search-input'),
+  catalogYearFilters: $('catalog-year-filters'),
+  catalogGrid: $('catalog-grid'),
 };
 
 // ---------------------------------------------------------------------------
@@ -163,9 +171,15 @@ function applySongAccent(song) {
   document.documentElement.style.setProperty('--accent-soft', song.accentSoft);
 }
 
+let catalogYearFilter = 'all';
+
 function renderSongTabs() {
   dom.songTabs.innerHTML = '';
-  for (const song of SONGS) {
+  const pinned = SONGS.filter((s) => s.featured);
+  const current = getSongById(state.songId);
+  const tabs = pinned.some((s) => s.id === current.id) ? pinned : [...pinned, current];
+
+  for (const song of tabs) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `song-tab${song.id === state.songId ? ' active' : ''}`;
@@ -177,6 +191,76 @@ function renderSongTabs() {
     btn.addEventListener('click', () => selectSong(song.id));
     dom.songTabs.appendChild(btn);
   }
+  dom.btnOpenCatalog.textContent = `All ${SONGS.length} Official MVs ▾`;
+}
+
+function renderCatalogYearFilters() {
+  const years = ['all', ...Array.from(new Set(SONGS.map((s) => s.year))).sort((a, b) => b - a)];
+  dom.catalogYearFilters.innerHTML = '';
+  for (const yr of years) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = `chip${catalogYearFilter === yr ? ' active' : ''}`;
+    chip.textContent = yr === 'all' ? `All (${SONGS.length})` : String(yr);
+    chip.addEventListener('click', () => {
+      catalogYearFilter = yr;
+      renderCatalogYearFilters();
+      renderCatalogGrid();
+    });
+    dom.catalogYearFilters.appendChild(chip);
+  }
+}
+
+function renderCatalogGrid() {
+  const query = dom.catalogSearchInput.value.trim().toLowerCase();
+  const filtered = SONGS.filter((song) => {
+    if (catalogYearFilter !== 'all' && song.year !== catalogYearFilter) return false;
+    if (!query) return true;
+    return (
+      song.title.toLowerCase().includes(query) ||
+      song.romajiTitle.toLowerCase().includes(query) ||
+      String(song.year).includes(query)
+    );
+  });
+
+  dom.catalogCountLabel.textContent = `Showing ${filtered.length} of ${SONGS.length} Official Music Videos (2019–2026)`;
+  dom.catalogGrid.innerHTML = '';
+
+  if (filtered.length === 0) {
+    dom.catalogGrid.innerHTML = '<div class="search-result-meta">No matching YOASOBI MVs found.</div>';
+    return;
+  }
+
+  for (const song of filtered) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = `catalog-card${song.id === state.songId ? ' active' : ''}`;
+    const engBadge = song.youtubeSources.some((s) => s.label.includes('English')) ? 'JP + EN' : 'JP MV';
+    card.innerHTML = `
+      <div class="catalog-card-main">
+        <div class="catalog-card-jp">${song.title}</div>
+        <div class="catalog-card-en">${song.romajiTitle}</div>
+      </div>
+      <div class="catalog-card-meta">
+        <span class="catalog-year">${song.year}</span>
+        <span class="catalog-sources">${engBadge}</span>
+      </div>
+    `;
+    card.addEventListener('click', () => {
+      dom.catalogModal.close();
+      selectSong(song.id);
+    });
+    dom.catalogGrid.appendChild(card);
+  }
+}
+
+function openCatalogModal() {
+  dom.catalogSearchInput.value = '';
+  catalogYearFilter = 'all';
+  renderCatalogYearFilters();
+  renderCatalogGrid();
+  dom.catalogModal.showModal();
+  dom.catalogSearchInput.focus();
 }
 
 function renderYouTubeSources(song) {
@@ -897,14 +981,31 @@ function bindEvents() {
     dom.lrcModal.close();
   });
 
+  // Song Catalog modal events
+  dom.btnOpenCatalog.addEventListener('click', openCatalogModal);
+  dom.btnCloseCatalog.addEventListener('click', () => dom.catalogModal.close());
+  dom.catalogModal.addEventListener('click', (e) => {
+    if (e.target === dom.catalogModal) dom.catalogModal.close();
+  });
+  dom.catalogSearchInput.addEventListener('input', renderCatalogGrid);
+
   // Global keyboard shortcuts
   window.addEventListener('keydown', (e) => {
     const tag = e.target?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || dom.lrcModal.open) {
+    if (
+      tag === 'INPUT' ||
+      tag === 'TEXTAREA' ||
+      tag === 'SELECT' ||
+      dom.lrcModal.open ||
+      dom.catalogModal.open
+    ) {
       return;
     }
 
-    if (e.code === 'Space') {
+    if (e.key === '/') {
+      e.preventDefault();
+      openCatalogModal();
+    } else if (e.code === 'Space') {
       e.preventDefault();
       if (state.tapSync.active) {
         stampCurrentLine();
