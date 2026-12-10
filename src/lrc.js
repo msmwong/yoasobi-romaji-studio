@@ -108,13 +108,56 @@ export function serializeLrc(lines, meta = {}) {
   return [...header, ...body].join('\n');
 }
 
+function hasJapaneseText(str) {
+  return /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]/.test(str || '');
+}
+
+function scoreLrclibCandidate(item, song) {
+  let score = 0;
+  const lyrics = item.syncedLyrics || item.plainLyrics || '';
+  if (item.syncedLyrics) score += 100;
+  if (hasJapaneseText(lyrics)) score += 60;
+  const artist = (item.artistName || '').toLowerCase();
+  const track = (item.trackName || '').toLowerCase();
+  if (artist.includes('yoasobi')) score += 25;
+  if (track.includes(song.lrclib.track.toLowerCase())) score += 20;
+  if (/instrumental|inst\)|off vocal|karaoke/i.test(track)) score -= 40;
+  if (/english\s*ver/i.test(track)) score -= 50;
+  return score;
+}
+
 /**
  * Fetch live synced lyrics from LRCLIB (CORS-enabled public API).
  */
 export async function fetchLrclibForSong(song) {
-  const { artist, track, fallbackQuery } = song.lrclib;
+  const { id, artist, track, fallbackQuery } = song.lrclib;
 
-  // 1. Try exact match first
+  // 1. If a verified LRCLIB track ID is pinned, fetch it directly
+  if (id) {
+    try {
+      const byIdRes = await fetch(`https://lrclib.net/api/get/${id}`, {
+        headers: { Accept: 'application/json' },
+      });
+      if (byIdRes.ok) {
+        const data = await byIdRes.json();
+        if (data && (data.syncedLyrics || data.plainLyrics)) {
+          return {
+            synced: Boolean(data.syncedLyrics),
+            rawLrc: data.syncedLyrics || data.plainLyrics,
+            source: data.syncedLyrics ? 'LRCLIB (Synced)' : 'LRCLIB (Plain)',
+            trackName: data.trackName || track,
+            artistName: data.artistName || artist,
+            duration: data.duration || null,
+          };
+        }
+      }
+    } catch {
+      // Fall through to query endpoints
+    }
+  }
+
+  // 2. Try exact match (accept immediately only if it has synced lyrics)
+  let plainFallback = null;
   try {
     const exactUrl = `https://lrclib.net/api/get?artist_name=${encodeURIComponent(artist)}&track_name=${encodeURIComponent(track)}`;
     const res = await fetch(exactUrl, {
@@ -122,26 +165,32 @@ export async function fetchLrclibForSong(song) {
     });
     if (res.ok) {
       const data = await res.json();
-      if (data && (data.syncedLyrics || data.plainLyrics)) {
+      if (data && data.syncedLyrics) {
         return {
-          synced: Boolean(data.syncedLyrics),
-          rawLrc: data.syncedLyrics || data.plainLyrics,
-          source: data.syncedLyrics ? 'LRCLIB (Synced)' : 'LRCLIB (Plain)',
+          synced: true,
+          rawLrc: data.syncedLyrics,
+          source: 'LRCLIB (Synced)',
           trackName: data.trackName || track,
           artistName: data.artistName || artist,
           duration: data.duration || null,
         };
+      }
+      if (data && data.plainLyrics) {
+        plainFallback = data;
       }
     }
   } catch {
     // Fall through to search endpoint
   }
 
-  // 2. Fallback to LRCLIB search endpoint
+  // 3. Fallback to LRCLIB search endpoint with Japanese synced preference
   const query = fallbackQuery || `${artist} ${track}`;
   const results = await searchLrclib(query);
   if (results.length > 0) {
-    const best = results.find((r) => r.syncedLyrics) || results[0];
+    const sorted = [...results].sort(
+      (a, b) => scoreLrclibCandidate(b, song) - scoreLrclibCandidate(a, song)
+    );
+    const best = sorted[0];
     return {
       synced: Boolean(best.syncedLyrics),
       rawLrc: best.syncedLyrics || best.plainLyrics || '',
@@ -149,6 +198,17 @@ export async function fetchLrclibForSong(song) {
       trackName: best.trackName || track,
       artistName: best.artistName || artist,
       duration: best.duration || null,
+    };
+  }
+
+  if (plainFallback) {
+    return {
+      synced: false,
+      rawLrc: plainFallback.plainLyrics,
+      source: 'LRCLIB (Plain)',
+      trackName: plainFallback.trackName || track,
+      artistName: plainFallback.artistName || artist,
+      duration: plainFallback.duration || null,
     };
   }
 

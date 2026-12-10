@@ -34,7 +34,7 @@ export const SONGS = [
       { id: 'x8VYWazR5mE', label: 'Official MV' },
       { id: 'b3K61cQ8_fg', label: 'English Ver. (Into The Night)' },
     ],
-    lrclib: { artist: 'YOASOBI', track: '夜に駆ける', fallbackQuery: 'YOASOBI 夜に駆ける' },
+    lrclib: { id: 959121, artist: 'YOASOBI', track: '夜に駆ける', fallbackQuery: 'YOASOBI 夜に駆ける' },
   },
   {
     id: 'heart-beat',
@@ -139,7 +139,7 @@ export const SONGS = [
       { id: 'vcGbefQBvJ4', label: 'Official MV' },
       { id: 'zg_W0DInbNc', label: 'English Ver. (Encore)' },
     ],
-    lrclib: { artist: 'YOASOBI', track: 'アンコール', fallbackQuery: 'YOASOBI アンコール' },
+    lrclib: { id: 36090980, artist: 'YOASOBI', track: 'アンコール', fallbackQuery: 'YOASOBI アンコール' },
   },
   {
     id: 'yasashii-suisei',
@@ -312,7 +312,7 @@ export const SONGS = [
       { id: '7G0ovtPqHnI', label: 'Official MV' },
       { id: 'q-y_AV2appc', label: 'English Ver. (manimani)' },
     ],
-    lrclib: { artist: 'YOASOBI', track: '海のまにまに', fallbackQuery: 'YOASOBI 海のまにまに' },
+    lrclib: { id: 15810027, artist: 'YOASOBI', track: '海のまにまに', fallbackQuery: 'YOASOBI 海のまにまに' },
   },
   {
     id: 'seventeen',
@@ -340,7 +340,7 @@ export const SONGS = [
       { id: 'ZRtdQ81jPUQ', label: 'Official MV' },
       { id: 'RkjSfZ30GM4', label: 'English Ver. (Idol)' },
     ],
-    lrclib: { artist: 'YOASOBI', track: 'アイドル', fallbackQuery: 'YOASOBI アイドル' },
+    lrclib: { id: 35957313, artist: 'YOASOBI', track: 'アイドル', fallbackQuery: 'YOASOBI アイドル' },
   },
   {
     id: 'yuusha',
