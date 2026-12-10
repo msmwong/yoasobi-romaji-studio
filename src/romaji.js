@@ -334,7 +334,7 @@ export function tokensToRomaji(rawTokens) {
   // Step 1: Extract kana and initial romaji (keeping trailing っ for cross-token gemination)
   const items = tokens.map((token) => {
     const surface = token.surface_form || '';
-    const isAscii = !hasJapanese(surface);
+    const isAscii = !hasJapanese(surface) && !Object.prototype.hasOwnProperty.call(PUNCTUATION_MAP, surface);
     const isPunct = isOnlyPunctuationOrSpace(surface);
     const kana = getTokenKana(token);
     const romaji = isAscii

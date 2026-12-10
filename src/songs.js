@@ -150,6 +150,8 @@ export const SONGS = [
     accent: '#0ea5e9',
     accentSoft: 'rgba(14, 165, 233, 0.15)',
     youtubeSources: [
+      { id: 'DvAwGsPX-_0', label: 'Official Audio' },
+      { id: 'EaA6NlH80wg', label: 'THE FIRST TAKE' },
       { id: 'VyvhvlYvRnc', label: 'Official MV' },
       { id: 'iikBL2cyn4E', label: 'English Ver. (Comet)' },
     ],

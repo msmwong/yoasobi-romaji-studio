@@ -71,6 +71,8 @@ const dom = {
   youtubePane: $('youtube-pane'),
   localPane: $('local-pane'),
   ytSourceRow: $('yt-source-row'),
+  ytCustomForm: $('yt-custom-form'),
+  ytCustomInput: $('yt-custom-input'),
   ytErrorBanner: $('yt-error-banner'),
 
   localDropzone: $('local-dropzone'),
@@ -154,10 +156,12 @@ const player = new StudioPlayer({
   },
   onError: ({ code, videoId }) => {
     const song = getSongById(state.songId);
-    const hasAlts = song.youtubeSources.length > 1;
-    dom.ytErrorBanner.textContent = hasAlts
-      ? `YouTube video (${videoId}) returned error ${code}. Try another video source button above or switch to Local MP3/M4A.`
-      : `YouTube video (${videoId}) returned error ${code}. Try switching to Local MP3/M4A.`;
+    const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`YOASOBI ${song.title} official audio`)}`;
+    const reason =
+      code === 150 || code === 101
+        ? `YouTube blocked embedding (${videoId}, error ${code} — often viewer-discretion/age gate or region restriction).`
+        : `YouTube video (${videoId}) returned error ${code}.`;
+    dom.ytErrorBanner.innerHTML = `${reason} Try another source button above, <a href="${searchUrl}" target="_blank" rel="noopener noreferrer">search YouTube for embeddable audio ↗</a> and paste the link above, or switch to Local MP3/M4A.`;
     dom.ytErrorBanner.classList.remove('hidden');
   },
 });
@@ -263,22 +267,64 @@ function openCatalogModal() {
   dom.catalogSearchInput.focus();
 }
 
+function parseYouTubeVideoId(raw) {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) return trimmed;
+  try {
+    const url = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
+    const vParam = url.searchParams.get('v');
+    if (vParam && /^[A-Za-z0-9_-]{11}$/.test(vParam)) return vParam;
+    const parts = url.pathname.split('/').filter(Boolean);
+    if (url.hostname.includes('youtu.be') && parts[0] && /^[A-Za-z0-9_-]{11}$/.test(parts[0])) {
+      return parts[0];
+    }
+    const markerIdx = parts.findIndex((p) => ['embed', 'shorts', 'live', 'v'].includes(p));
+    if (markerIdx >= 0 && parts[markerIdx + 1] && /^[A-Za-z0-9_-]{11}$/.test(parts[markerIdx + 1])) {
+      return parts[markerIdx + 1];
+    }
+  } catch {
+    // Fallback regex
+  }
+  const match = trimmed.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+  return match ? match[1] : null;
+}
+
 function renderYouTubeSources(song) {
   dom.ytSourceRow.innerHTML = '';
   song.youtubeSources.forEach((src, idx) => {
     const chip = document.createElement('button');
     chip.type = 'button';
-    chip.className = `chip${idx === state.videoIndex ? ' active' : ''}`;
+    chip.className = `chip${!state.customVideoId && idx === state.videoIndex ? ' active' : ''}`;
     chip.textContent = `${src.label} (${src.id})`;
     chip.addEventListener('click', () => {
       state.videoIndex = idx;
-      saveSongSettings(song.id, { videoIndex: idx });
+      state.customVideoId = null;
+      saveSongSettings(song.id, { videoIndex: idx, customVideoId: null });
+      dom.ytCustomInput.value = '';
       dom.ytErrorBanner.classList.add('hidden');
       renderYouTubeSources(song);
       player.loadYouTubeVideo(src.id);
     });
     dom.ytSourceRow.appendChild(chip);
   });
+
+  if (state.customVideoId) {
+    const customChip = document.createElement('button');
+    customChip.type = 'button';
+    customChip.className = 'chip active';
+    customChip.textContent = `Custom (${state.customVideoId}) ✕`;
+    customChip.title = 'Click to clear custom YouTube link and revert to default';
+    customChip.addEventListener('click', () => {
+      state.customVideoId = null;
+      saveSongSettings(song.id, { customVideoId: null });
+      dom.ytCustomInput.value = '';
+      dom.ytErrorBanner.classList.add('hidden');
+      renderYouTubeSources(song);
+      player.loadYouTubeVideo(song.youtubeSources[state.videoIndex].id);
+    });
+    dom.ytSourceRow.appendChild(customChip);
+  }
 }
 
 async function selectSong(songId, { forceRefetch = false } = {}) {
@@ -295,6 +341,8 @@ async function selectSong(songId, { forceRefetch = false } = {}) {
     saved.videoIndex >= 0 && saved.videoIndex < song.youtubeSources.length
       ? saved.videoIndex
       : 0;
+  state.customVideoId = saved.customVideoId || null;
+  dom.ytCustomInput.value = state.customVideoId || '';
 
   applySongAccent(song);
   renderSongTabs();
@@ -304,7 +352,7 @@ async function selectSong(songId, { forceRefetch = false } = {}) {
   dom.songMetaBadge.textContent = `${song.artist} · ${song.year}`;
   dom.ytErrorBanner.classList.add('hidden');
 
-  const videoId = song.youtubeSources[state.videoIndex].id;
+  const videoId = state.customVideoId || song.youtubeSources[state.videoIndex].id;
   player.loadYouTubeVideo(videoId);
 
   // Load lyrics: use saved custom/synced LRC unless forceRefetch is requested
@@ -848,6 +896,26 @@ function bindEvents() {
     dom.modeYoutubeBtn.setAttribute('aria-selected', 'false');
     dom.localPane.classList.remove('hidden');
     dom.youtubePane.classList.add('hidden');
+  });
+
+  // Custom YouTube URL / Video ID form
+  dom.ytCustomForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = parseYouTubeVideoId(dom.ytCustomInput.value);
+    if (!id) {
+      dom.ytErrorBanner.textContent =
+        'Could not find a valid 11-character YouTube video ID. Paste a full youtube.com / youtu.be link or an 11-character ID.';
+      dom.ytErrorBanner.classList.remove('hidden');
+      return;
+    }
+    const song = getSongById(state.songId);
+    state.customVideoId = id;
+    saveSongSettings(song.id, { customVideoId: id });
+    dom.ytCustomInput.value = id;
+    dom.ytErrorBanner.classList.add('hidden');
+    renderYouTubeSources(song);
+    player.setMode('youtube');
+    player.loadYouTubeVideo(id);
   });
 
   // Local MP3 / M4A file upload & drag-and-drop

@@ -304,6 +304,29 @@ body {
   margin-top: 10px;
 }
 
+.yt-custom-form {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.yt-custom-form input {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  padding: 6px 10px;
+  outline: none;
+}
+
+.yt-custom-form input:focus {
+  border-color: var(--accent);
+}
+
 .error-banner {
   margin-top: 8px;
   padding: 10px 12px;
@@ -312,7 +335,13 @@ body {
   border: 1px solid rgba(244, 63, 94, 0.35);
   color: #fecdd3;
   font-size: 0.8rem;
-  line-height: 1.4;
+  line-height: 1.45;
+}
+
+.error-banner a {
+  color: #ffffff;
+  text-decoration: underline;
+  font-weight: 600;
 }
 
 /* Local Dropzone */
