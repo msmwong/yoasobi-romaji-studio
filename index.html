@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YOASOBI Romaji Studio — Karaoke Practice</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta
+      name="description"
+      content="Interactive YOASOBI Romaji Karaoke Practice Studio with YouTube & local MP3/M4A playback, live LRCLIB synced lyrics, in-browser Kuromoji Kanji-to-Hepburn Romaji, speed control, A-B loop, offset tuner, Tap-to-Sync, and Quiz Mask mode."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="studio-shell">
+      <header class="studio-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">♪</div>
+          <div>
+            <h1 class="brand-title">YOASOBI Romaji Studio</h1>
+            <p class="brand-sub">Karaoke Practice &amp; Live Kuromoji Hepburn Engine</p>
+          </div>
+        </div>
+
+        <nav class="song-tabs" id="song-tabs" aria-label="Song selection"></nav>
+
+        <div class="header-status">
+          <span id="kuromoji-status" class="status-chip status-loading">
+            <span class="status-dot"></span>
+            <span class="status-label">Loading Kuromoji…</span>
+          </span>
+        </div>
+      </header>
+
+      <main class="studio-main">
+        <!-- Left column: Player & Practice Controls -->
+        <aside class="control-column" aria-label="Player and practice controls">
+          <section class="panel player-panel">
+            <div class="panel-header">
+              <div class="segmented" role="tablist" aria-label="Audio source">
+                <button
+                  type="button"
+                  id="mode-youtube-btn"
+                  class="segmented-btn active"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  YouTube
+                </button>
+                <button
+                  type="button"
+                  id="mode-local-btn"
+                  class="segmented-btn"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Local MP3 / M4A
+                </button>
+              </div>
+              <span id="song-meta-badge" class="meta-badge"></span>
+            </div>
+
+            <!-- YouTube Panel -->
+            <div id="youtube-pane" class="media-pane">
+              <div class="yt-frame-wrap">
+                <div id="yt-player-host"></div>
+              </div>
+              <div id="yt-source-row" class="yt-source-row"></div>
+              <div id="yt-error-banner" class="error-banner hidden" role="alert"></div>
+            </div>
+
+            <!-- Local Audio Panel -->
+            <div id="local-pane" class="media-pane hidden">
+              <label id="local-dropzone" class="dropzone" for="local-file-input">
+                <input
+                  id="local-file-input"
+                  type="file"
+                  accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac"
+                  class="sr-only"
+                />
+                <span class="dropzone-icon" aria-hidden="true">♫</span>
+                <span id="local-file-label" class="dropzone-title">
+                  Drop an MP3 / M4A file or click to browse
+                </span>
+                <span class="dropzone-hint">Plays locally in your browser — never uploaded</span>
+              </label>
+              <audio id="local-audio" preload="metadata"></audio>
+            </div>
+
+            <!-- Unified Transport & Scrub Bar -->
+            <div class="transport">
+              <div class="scrub-wrap">
+                <div class="scrub-track" id="scrub-track">
+                  <div class="scrub-ab-range hidden" id="scrub-ab-range"></div>
+                  <div class="scrub-progress" id="scrub-progress"></div>
+                  <input
+                    type="range"
+                    id="scrub-slider"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    value="0"
+                    aria-label="Seek timeline"
+                  />
+                </div>
+                <div class="time-row">
+                  <span id="time-current" class="mono">0:00.0</span>
+                  <span id="time-duration" class="mono">0:00</span>
+                </div>
+              </div>
+
+              <div class="transport-buttons">
+                <button type="button" id="btn-seek-back" class="btn btn-ghost" title="Rewind 5s (←)">
+                  −5s
+                </button>
+                <button type="button" id="btn-play-pause" class="btn btn-primary btn-play" title="Play / Pause (Space)">
+                  Play
+                </button>
+                <button type="button" id="btn-seek-fwd" class="btn btn-ghost" title="Forward 5s (→)">
+                  +5s
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Practice Tools: Speed, A-B Loop, Offset -->
+          <section class="panel tools-panel">
+            <!-- Speed 0.5x - 1.0x -->
+            <div class="tool-group">
+              <div class="tool-label-row">
+                <label for="speed-slider" class="tool-title">Playback Speed</label>
+                <span id="speed-value" class="mono tool-readout">1.00×</span>
+              </div>
+              <input
+                type="range"
+                id="speed-slider"
+                min="0.5"
+                max="1.0"
+                step="0.05"
+                value="1.0"
+              />
+              <div class="preset-row" id="speed-presets">
+                <button type="button" class="chip" data-speed="0.5">0.5×</button>
+                <button type="button" class="chip" data-speed="0.65">0.65×</button>
+                <button type="button" class="chip" data-speed="0.75">0.75×</button>
+                <button type="button" class="chip" data-speed="0.85">0.85×</button>
+                <button type="button" class="chip active" data-speed="1">1.0×</button>
+              </div>
+            </div>
+
+            <!-- A-B Loop -->
+            <div class="tool-group">
+              <div class="tool-label-row">
+                <span class="tool-title">A-B Loop</span>
+                <span id="ab-readout" class="mono tool-readout">A: -- · B: --</span>
+              </div>
+              <div class="ab-controls">
+                <button type="button" id="btn-set-a" class="btn btn-soft" title="Set Loop Start ([)">
+                  Set A
+                </button>
+                <button type="button" id="btn-set-b" class="btn btn-soft" title="Set Loop End (])">
+                  Set B
+                </button>
+                <button type="button" id="btn-toggle-ab" class="btn btn-soft" title="Toggle A-B Loop (L)">
+                  Loop: Off
+                </button>
+                <button type="button" id="btn-clear-ab" class="btn btn-ghost" title="Clear A-B Loop">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- Offset Tuner -->
+            <div class="tool-group">
+              <div class="tool-label-row">
+                <label for="offset-slider" class="tool-title">Lyric Offset Tuner</label>
+                <span id="offset-value" class="mono tool-readout">0.00s</span>
+              </div>
+              <input
+                type="range"
+                id="offset-slider"
+                min="-5"
+                max="5"
+                step="0.05"
+                value="0"
+              />
+              <div class="offset-buttons">
+                <button type="button" class="chip" data-offset-delta="-0.5">−0.5s</button>
+                <button type="button" class="chip" data-offset-delta="-0.1">−0.1s</button>
+                <button type="button" id="btn-offset-reset" class="chip">Reset</button>
+                <button type="button" class="chip" data-offset-delta="0.1">+0.1s</button>
+                <button type="button" class="chip" data-offset-delta="0.5">+0.5s</button>
+              </div>
+            </div>
+
+            <p class="shortcuts-hint">
+              Shortcuts: <kbd>Space</kbd> Play/Stamp · <kbd>←</kbd><kbd>→</kbd> ±5s · <kbd>[</kbd><kbd>]</kbd> A/B · <kbd>L</kbd> Loop · <kbd>M</kbd> Quiz
+            </p>
+          </section>
+        </aside>
+
+        <!-- Right column: Synchronized Karaoke Stage -->
+        <section class="lyrics-column panel" aria-label="Synchronized karaoke lyrics">
+          <div class="lyrics-toolbar">
+            <div class="lyrics-toolbar-left">
+              <span id="lyrics-source-badge" class="meta-badge">Fetching LRCLIB…</span>
+              <button type="button" id="btn-refetch-lrc" class="btn btn-ghost btn-sm">
+                Refetch LRCLIB
+              </button>
+              <button type="button" id="btn-edit-lrc" class="btn btn-ghost btn-sm">
+                Search / Edit LRC
+              </button>
+            </div>
+
+            <div class="lyrics-toolbar-right">
+              <label class="select-wrap" for="quiz-mode-select">
+                <span class="select-label">Quiz Mask</span>
+                <select id="quiz-mode-select">
+                  <option value="off">Off</option>
+                  <option value="romaji">Hide Romaji</option>
+                  <option value="partial">Mask 50% Words</option>
+                  <option value="kanji">Hide Kanji</option>
+                </select>
+              </label>
+
+              <button type="button" id="btn-toggle-kana" class="btn btn-soft btn-sm">
+                Kana: Off
+              </button>
+              <button type="button" id="btn-toggle-autoscroll" class="btn btn-soft btn-sm active">
+                Auto-scroll
+              </button>
+              <button type="button" id="btn-tap-sync" class="btn btn-accent-soft btn-sm">
+                Tap-to-Sync
+              </button>
+            </div>
+          </div>
+
+          <!-- Tap-to-Sync Action Bar (visible only in Tap-to-Sync mode) -->
+          <div id="tap-sync-bar" class="tap-sync-bar hidden">
+            <div class="tap-sync-info">
+              <span class="rec-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Tap-to-Sync Active</strong>
+                <span id="tap-sync-progress" class="mono">Line 1 / 0</span>
+              </div>
+            </div>
+            <div class="tap-sync-actions">
+              <button type="button" id="btn-stamp-line" class="btn btn-danger">
+                Stamp Line (Space)
+              </button>
+              <button type="button" id="btn-stamp-undo" class="btn btn-soft btn-sm">
+                Undo
+              </button>
+              <button type="button" id="btn-stamp-save" class="btn btn-primary btn-sm">
+                Save Sync
+              </button>
+              <button type="button" id="btn-stamp-export" class="btn btn-ghost btn-sm">
+                Export .lrc
+              </button>
+              <button type="button" id="btn-stamp-exit" class="btn btn-ghost btn-sm">
+                Done
+              </button>
+            </div>
+          </div>
+
+          <!-- Lyrics Stage -->
+          <div id="lyrics-stage" class="lyrics-stage" aria-live="polite">
+            <div class="lyrics-empty">Loading lyrics from LRCLIB…</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Search / Edit LRC Modal -->
+    <dialog id="lrc-modal" class="studio-modal">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>LRCLIB Search &amp; LRC Editor</h2>
+          <button type="button" id="btn-close-modal" class="btn btn-ghost btn-sm" aria-label="Close">
+            ✕
+          </button>
+        </div>
+
+        <div class="modal-section">
+          <label for="lrclib-search-input" class="tool-title">Search LRCLIB</label>
+          <div class="search-row">
+            <input
+              id="lrclib-search-input"
+              type="text"
+              placeholder="e.g. YOASOBI 群青"
+              autocomplete="off"
+            />
+            <button type="button" id="btn-lrclib-search" class="btn btn-primary btn-sm">
+              Search
+            </button>
+          </div>
+          <div id="lrclib-search-results" class="search-results"></div>
+        </div>
+
+        <div class="modal-section">
+          <div class="tool-label-row">
+            <label for="lrc-editor-textarea" class="tool-title">Raw LRC / Plain Lyrics</label>
+            <button type="button" id="btn-reset-custom-lrc" class="btn btn-ghost btn-sm">
+              Clear Saved Custom LRC
+            </button>
+          </div>
+          <textarea
+            id="lrc-editor-textarea"
+            rows="10"
+            spellcheck="false"
+            placeholder="[00:12.50] 沈むように溶けてゆくように"
+          ></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-cancel-modal" class="btn btn-ghost">Cancel</button>
+          <button type="button" id="btn-apply-lrc" class="btn btn-primary">
+            Apply &amp; Save Lyrics
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
