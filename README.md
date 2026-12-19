@@ -16,7 +16,7 @@ A Vite + Vanilla JS Karaoke Practice Studio for YOASOBI songs, deployed to GitHu
 - **Practice Tools**:
   - **Playback Speed**: `0.5x` – `1.0x` presets & fine slider
   - **A-B Loop**: Set A / Set B / Toggle / Clear with visual range marker on the scrub bar
-  - **Offset Tuner**: `−5.0s` to `+5.0s` fine alignment saved per song
+  - **Offset Tuner**: `−10.0s` to `+10.0s` fine alignment saved per song
   - **Tap-to-Sync**: Interactive line stamping (`Space` / `Enter`), Undo, Save, and `.lrc` export
   - **Quiz Mask Mode**: Hide Romaji, Mask 50% Words, or Hide Kanji with click-to-reveal tokens
 
