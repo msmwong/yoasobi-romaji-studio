@@ -203,12 +203,39 @@ function isOnlyPunctuationOrSpace(str) {
  * - Force 二人 -> フタリ
  * - Merge split 一 + 人 -> 一人 (ヒトリ / hitori) unless followed by 前/目/称
  */
+// Demonstratives Kuromoji splits with no reading for the kanji half
+// (其 + れ -> 其/undefined), which would leak the raw kanji into romaji.
+const SPLIT_DEMONSTRATIVES = {
+  '其れ': 'ソレ',
+  '其処': 'ソコ',
+  '其方': 'ソチラ',
+  '此れ': 'コレ',
+};
+
 function preprocessTokens(rawTokens) {
   const tokens = [];
   for (let i = 0; i < rawTokens.length; i++) {
     const cur = rawTokens[i];
     const next = rawTokens[i + 1];
     const afterNext = rawTokens[i + 2];
+
+    const mergedSurface = next ? cur.surface_form + next.surface_form : '';
+    if (SPLIT_DEMONSTRATIVES[mergedSurface]) {
+      tokens.push({
+        ...cur,
+        surface_form: mergedSurface,
+        reading: SPLIT_DEMONSTRATIVES[mergedSurface],
+        pronunciation: SPLIT_DEMONSTRATIVES[mergedSurface],
+        pos: '名詞',
+      });
+      i += 1;
+      continue;
+    }
+
+    if (cur.surface_form === '儘') {
+      tokens.push({ ...cur, reading: 'ママ', pronunciation: 'ママ' });
+      continue;
+    }
 
     if (cur.surface_form === '二' && next && next.surface_form === '人') {
       tokens.push({

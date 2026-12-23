@@ -44,6 +44,13 @@ test('Kuromoji Kanji -> Hepburn Romaji linguistic rules', async (t) => {
     assert.equal(convert('待っちゃった'), 'matchatta');
   });
 
+  await t.test('demonstratives 其れ/其処/此れ do not leak raw kanji', () => {
+    assert.equal(convert('其れでも'), 'sore demo');
+    assert.match(convert('其処にいる'), /^soko /);
+    assert.equal(convert('此れは夢'), 'kore wa yume');
+    assert.equal(convert('其の儘'), 'sono mama');
+  });
+
   await t.test('YOASOBI sample lyrics & English passthrough', () => {
     const heartBeat = convert('HEART BEAT 響く');
     assert.ok(heartBeat.startsWith('HEART BEAT'));
