@@ -569,6 +569,26 @@ function renderLyricsStage() {
   dom.lyricsStage.appendChild(frag);
 }
 
+// Scroll a lyric line into view without hiding it behind the locked
+// video + offset stack on phone layout.
+function scrollLyricLineIntoView(row) {
+  if (!row) return;
+  const stackedLayout = window.matchMedia('(max-width: 980px)').matches;
+  if (!stackedLayout || !state.videoLock) {
+    row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  const stackHeight =
+    parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue('--sticky-stack-height'),
+    ) || 0;
+  const desiredTop = stackHeight + 16; // clear the locked panels, small gap
+  const delta = row.getBoundingClientRect().top - desiredTop;
+  if (Math.abs(delta) > 4) {
+    window.scrollBy({ top: delta, behavior: 'smooth' });
+  }
+}
+
 function updateActiveLyricHighlight(newIndex) {
   if (newIndex === state.activeIndex) return;
   state.activeIndex = newIndex;
@@ -580,7 +600,7 @@ function updateActiveLyricHighlight(newIndex) {
   });
 
   if (state.autoScroll && newIndex >= 0 && rows[newIndex]) {
-    rows[newIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    scrollLyricLineIntoView(rows[newIndex]);
   }
 }
 
@@ -725,7 +745,7 @@ function updateTapSyncUI() {
   });
 
   if (rows[state.tapSync.cursor]) {
-    rows[state.tapSync.cursor].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    scrollLyricLineIntoView(rows[state.tapSync.cursor]);
   }
 }
 
@@ -1035,6 +1055,7 @@ function bindEvents() {
     state.videoLock = !state.videoLock;
     saveStudioPrefs({ videoLock: state.videoLock });
     applyVideoLock();
+    updateStickyStackHeight();
   });
   if ('IntersectionObserver' in window && dom.playerStickySentinel) {
     new IntersectionObserver(
@@ -1059,14 +1080,28 @@ function bindEvents() {
       ).observe(dom.offsetStickySentinel);
     }
   }
-  // Keep the offset tuner's sticky offset matched to the player's height.
+  // Keep the offset tuner's sticky offset matched to the player's height,
+  // and publish the total locked-stack height so lyric auto-scroll can
+  // park the active line below it instead of behind it.
+  const updateStickyStackHeight = () => {
+    const playerHeight = dom.playerPanel.getBoundingClientRect().height;
+    document.documentElement.style.setProperty(
+      '--player-panel-height',
+      `${Math.round(playerHeight)}px`,
+    );
+    const stackHeight = state.videoLock
+      ? playerHeight + dom.offsetGroup.getBoundingClientRect().height + 24
+      : 0;
+    document.documentElement.style.setProperty(
+      '--sticky-stack-height',
+      `${Math.round(stackHeight)}px`,
+    );
+  };
+  updateStickyStackHeight();
   if ('ResizeObserver' in window) {
-    new ResizeObserver(([entry]) => {
-      document.documentElement.style.setProperty(
-        '--player-panel-height',
-        `${Math.round(entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height)}px`,
-      );
-    }).observe(dom.playerPanel);
+    const stackObserver = new ResizeObserver(updateStickyStackHeight);
+    stackObserver.observe(dom.playerPanel);
+    stackObserver.observe(dom.offsetGroup);
   }
 
   // Tap-to-Sync

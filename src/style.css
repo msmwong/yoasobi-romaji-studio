@@ -1145,6 +1145,11 @@ kbd {
     min-height: 460px;
   }
 
+  /* Any scroll-into-view of a lyric line clears the locked stack. */
+  .lyric-line {
+    scroll-margin-top: calc(var(--sticky-stack-height, 0px) + 16px);
+  }
+
   /* Lock the video panel to the top while lyrics scroll underneath.
      Toggle with the 🔒 button; choice is remembered. */
   .video-lock-btn {
@@ -1171,13 +1176,19 @@ kbd {
   }
 
   .player-panel.is-stuck #song-meta-badge,
+  .player-panel.is-stuck .segmented,
   .player-panel.is-stuck .yt-source-row,
-  .player-panel.is-stuck .yt-custom-form {
+  .player-panel.is-stuck .yt-custom-form,
+  .player-panel.is-stuck .time-row {
     display: none;
   }
 
+  .player-panel.is-stuck .panel-header {
+    justify-content: flex-end;
+  }
+
   .player-panel.is-stuck .yt-frame-wrap {
-    width: min(100%, calc(30dvh * 16 / 9));
+    width: min(100%, calc(22dvh * 16 / 9));
     margin-inline: auto;
   }
 
@@ -1220,8 +1231,19 @@ kbd {
   }
 
   .offset-group.is-stuck {
-    padding: 10px 12px;
-    gap: 6px;
+    padding: 8px 12px;
+    gap: 4px 10px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .offset-group.is-stuck .tool-title {
+    display: none; /* readout + slider + buttons say enough once stuck */
+  }
+
+  .offset-group.is-stuck .offset-buttons {
+    grid-column: 1 / -1;
   }
 
   .offset-group.is-stuck .offset-buttons .chip {
