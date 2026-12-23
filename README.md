@@ -13,6 +13,7 @@ A Vite + Vanilla JS Karaoke Practice Studio for YOASOBI songs, deployed to GitHu
   - Patched `BrowserDictionaryLoader` detecting gzip magic bytes (`0x1f 0x8b`) so auto-decompressed `.dat.gz` responses on GitHub Pages / CDNs load without errors.
   - Cross-token `っ` / `ッ` gemination (including `tch` before `ch`, e.g. `言った` → `itta`, `待っちゃった` → `matchatta`).
   - Special readings (`二人` → `futari`, `一人` → `hitori`) and particle overrides (`は` → `wa`, `へ` → `e`, `を` → `o`).
+- **Phone layout**: video panel locks to the top (compact once stuck) while lyrics scroll underneath; toggle with the 🔒 Video locked button, choice remembered
 - **Practice Tools**:
   - **Playback Speed**: `0.5x` – `1.0x` presets & fine slider
   - **A-B Loop**: Set A / Set B / Toggle / Clear with visual range marker on the scrub bar

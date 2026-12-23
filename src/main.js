@@ -49,6 +49,7 @@ const state = {
 
   showKana: prefs.showKana ?? false,
   autoScroll: prefs.autoScroll ?? true,
+  videoLock: prefs.videoLock ?? true, // phone: pin video panel while lyrics scroll
   quizMode: prefs.quizMode ?? 'off', // 'off' | 'romaji' | 'partial' | 'kanji'
   revealedTokens: new Set(), // `${lineIdx}:${wordIdx}`
 
@@ -65,6 +66,10 @@ const dom = {
   songTabs: $('song-tabs'),
   kuromojiStatus: $('kuromoji-status'),
   songMetaBadge: $('song-meta-badge'),
+
+  playerPanel: $('player-panel'),
+  playerStickySentinel: $('player-sticky-sentinel'),
+  btnToggleVideoLock: $('btn-toggle-video-lock'),
 
   modeYoutubeBtn: $('mode-youtube-btn'),
   modeLocalBtn: $('mode-local-btn'),
@@ -1011,6 +1016,32 @@ function bindEvents() {
     dom.btnToggleAutoscroll.classList.toggle('active', state.autoScroll);
     saveStudioPrefs({ autoScroll: state.autoScroll });
   });
+
+  // Video lock (phone layout): sticky player panel + compact once stuck
+  const applyVideoLock = () => {
+    document.body.classList.toggle('video-unlocked', !state.videoLock);
+    dom.btnToggleVideoLock.classList.toggle('active', state.videoLock);
+    dom.btnToggleVideoLock.setAttribute('aria-pressed', String(state.videoLock));
+    dom.btnToggleVideoLock.textContent = state.videoLock ? '🔒 Video locked' : '🔓 Lock video';
+    if (!state.videoLock) dom.playerPanel.classList.remove('is-stuck');
+  };
+  applyVideoLock();
+  dom.btnToggleVideoLock.addEventListener('click', () => {
+    state.videoLock = !state.videoLock;
+    saveStudioPrefs({ videoLock: state.videoLock });
+    applyVideoLock();
+  });
+  if ('IntersectionObserver' in window && dom.playerStickySentinel) {
+    new IntersectionObserver(
+      ([entry]) => {
+        dom.playerPanel.classList.toggle(
+          'is-stuck',
+          state.videoLock && !entry.isIntersecting && entry.boundingClientRect.top < 0,
+        );
+      },
+      { rootMargin: '-9px 0px 0px 0px' },
+    ).observe(dom.playerStickySentinel);
+  }
 
   // Tap-to-Sync
   dom.btnTapSync.addEventListener('click', () => {

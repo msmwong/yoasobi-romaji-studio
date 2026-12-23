@@ -1116,19 +1116,80 @@ kbd {
   color: var(--text-secondary);
 }
 
+/* Video lock toggle: only needed where the layout stacks (phone/tablet).
+   On desktop the whole control column is already sticky. */
+.video-lock-btn {
+  display: none;
+}
+
+#player-sticky-sentinel {
+  height: 1px;
+  margin-bottom: -17px; /* cancel the column gap so layout is unchanged */
+}
+
 /* Responsive */
 @media (max-width: 980px) {
   .studio-main {
     grid-template-columns: 1fr;
   }
 
+  /* display:contents lifts player/tools into the main grid so the sticky
+     player can travel the full page height, past the tools panel. */
   .control-column {
-    position: static;
+    display: contents;
   }
 
   .lyrics-column {
     max-height: none;
     min-height: 460px;
+  }
+
+  /* Lock the video panel to the top while lyrics scroll underneath.
+     Toggle with the 🔒 button; choice is remembered. */
+  .video-lock-btn {
+    display: inline-flex;
+  }
+
+  .player-panel {
+    position: sticky;
+    top: 8px;
+    z-index: 60;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  body.video-unlocked .player-panel {
+    position: static;
+    box-shadow: none;
+  }
+
+  /* Once stuck, compact the panel so lyrics keep most of the screen:
+     smaller video, source/custom-URL rows hidden until you scroll back up. */
+  .player-panel.is-stuck {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  .player-panel.is-stuck #song-meta-badge,
+  .player-panel.is-stuck .yt-source-row,
+  .player-panel.is-stuck .yt-custom-form {
+    display: none;
+  }
+
+  .player-panel.is-stuck .yt-frame-wrap {
+    width: min(100%, calc(30dvh * 16 / 9));
+    margin-inline: auto;
+  }
+
+  .player-panel.is-stuck .dropzone {
+    padding: 12px;
+  }
+
+  .player-panel.is-stuck .transport {
+    gap: 4px;
+  }
+
+  .player-panel.is-stuck .transport-buttons .btn {
+    padding: 6px 10px;
   }
 }
 

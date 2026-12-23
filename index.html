@@ -48,7 +48,8 @@
       <main class="studio-main">
         <!-- Left column: Player & Practice Controls -->
         <aside class="control-column" aria-label="Player and practice controls">
-          <section class="panel player-panel">
+          <div id="player-sticky-sentinel" aria-hidden="true"></div>
+          <section class="panel player-panel" id="player-panel">
             <div class="panel-header">
               <div class="segmented" role="tablist" aria-label="Audio source">
                 <button
@@ -71,6 +72,15 @@
                 </button>
               </div>
               <span id="song-meta-badge" class="meta-badge"></span>
+              <button
+                type="button"
+                id="btn-toggle-video-lock"
+                class="btn btn-soft btn-sm video-lock-btn active"
+                aria-pressed="true"
+                title="Lock the video panel to the top while you scroll the lyrics"
+              >
+                🔒 Video locked
+              </button>
             </div>
 
             <!-- YouTube Panel -->
