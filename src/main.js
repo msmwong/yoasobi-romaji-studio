@@ -70,6 +70,8 @@ const dom = {
   playerPanel: $('player-panel'),
   playerStickySentinel: $('player-sticky-sentinel'),
   btnToggleVideoLock: $('btn-toggle-video-lock'),
+  offsetGroup: $('offset-group'),
+  offsetStickySentinel: $('offset-sticky-sentinel'),
 
   modeYoutubeBtn: $('mode-youtube-btn'),
   modeLocalBtn: $('mode-local-btn'),
@@ -1023,7 +1025,10 @@ function bindEvents() {
     dom.btnToggleVideoLock.classList.toggle('active', state.videoLock);
     dom.btnToggleVideoLock.setAttribute('aria-pressed', String(state.videoLock));
     dom.btnToggleVideoLock.textContent = state.videoLock ? '🔒 Video locked' : '🔓 Lock video';
-    if (!state.videoLock) dom.playerPanel.classList.remove('is-stuck');
+    if (!state.videoLock) {
+      dom.playerPanel.classList.remove('is-stuck');
+      dom.offsetGroup.classList.remove('is-stuck');
+    }
   };
   applyVideoLock();
   dom.btnToggleVideoLock.addEventListener('click', () => {
@@ -1041,6 +1046,27 @@ function bindEvents() {
       },
       { rootMargin: '-9px 0px 0px 0px' },
     ).observe(dom.playerStickySentinel);
+    // Offset tuner sticks under the player; compact it once stuck.
+    if (dom.offsetStickySentinel) {
+      new IntersectionObserver(
+        ([entry]) => {
+          dom.offsetGroup.classList.toggle(
+            'is-stuck',
+            state.videoLock && !entry.isIntersecting && entry.boundingClientRect.top < 0,
+          );
+        },
+        { rootMargin: '-9px 0px 0px 0px' },
+      ).observe(dom.offsetStickySentinel);
+    }
+  }
+  // Keep the offset tuner's sticky offset matched to the player's height.
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(([entry]) => {
+      document.documentElement.style.setProperty(
+        '--player-panel-height',
+        `${Math.round(entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height)}px`,
+      );
+    }).observe(dom.playerPanel);
   }
 
   // Tap-to-Sync

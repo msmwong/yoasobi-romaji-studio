@@ -1122,7 +1122,8 @@ kbd {
   display: none;
 }
 
-#player-sticky-sentinel {
+#player-sticky-sentinel,
+#offset-sticky-sentinel {
   height: 1px;
   margin-bottom: -17px; /* cancel the column gap so layout is unchanged */
 }
@@ -1190,6 +1191,41 @@ kbd {
 
   .player-panel.is-stuck .transport-buttons .btn {
     padding: 6px 10px;
+  }
+
+  /* Same trick for the tools: lift each group into the main grid so the
+     offset tuner can stick under the locked video through the lyrics. */
+  .tools-panel {
+    display: contents;
+  }
+
+  .tools-panel .tool-group {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+  }
+
+  .offset-group {
+    position: sticky;
+    /* Sit directly under the locked player; JS keeps the height var current. */
+    top: calc(16px + var(--player-panel-height, 340px));
+    z-index: 59;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  body.video-unlocked .offset-group {
+    position: static;
+    box-shadow: none;
+  }
+
+  .offset-group.is-stuck {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+
+  .offset-group.is-stuck .offset-buttons .chip {
+    padding: 4px 6px;
   }
 }
 
