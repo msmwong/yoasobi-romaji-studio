@@ -143,6 +143,7 @@ const dom = {
   btnCloseCatalog: $('btn-close-catalog'),
   catalogCountLabel: $('catalog-count-label'),
   catalogSearchInput: $('catalog-search-input'),
+  catalogArtistFilters: $('catalog-artist-filters'),
   catalogYearFilters: $('catalog-year-filters'),
   catalogGrid: $('catalog-grid'),
 };
@@ -163,7 +164,7 @@ const player = new StudioPlayer({
   },
   onError: ({ code, videoId }) => {
     const song = getSongById(state.songId);
-    const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`YOASOBI ${song.title} official audio`)}`;
+    const searchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${song.lrclib.artist} ${song.title} official audio`)}`;
     const reason =
       code === 150 || code === 101
         ? `YouTube blocked embedding (${videoId}, error ${code} — often viewer-discretion/age gate or region restriction).`
@@ -183,6 +184,11 @@ function applySongAccent(song) {
 }
 
 let catalogYearFilter = 'all';
+let catalogArtistFilter = 'all'; // 'all' | 'yoasobi' | 'lilas'
+
+function songArtistGroup(song) {
+  return song.artist === 'YOASOBI' ? 'yoasobi' : 'lilas';
+}
 
 function renderSongTabs() {
   dom.songTabs.innerHTML = '';
@@ -202,7 +208,28 @@ function renderSongTabs() {
     btn.addEventListener('click', () => selectSong(song.id));
     dom.songTabs.appendChild(btn);
   }
-  dom.btnOpenCatalog.textContent = `All ${SONGS.length} Official MVs ▾`;
+  dom.btnOpenCatalog.textContent = `All ${SONGS.length} Songs ▾`;
+}
+
+function renderCatalogArtistFilters() {
+  const groups = [
+    { id: 'all', label: `All (${SONGS.length})` },
+    { id: 'yoasobi', label: `YOASOBI (${SONGS.filter((s) => songArtistGroup(s) === 'yoasobi').length})` },
+    { id: 'lilas', label: `幾田りら / ikura solo (${SONGS.filter((s) => songArtistGroup(s) === 'lilas').length})` },
+  ];
+  dom.catalogArtistFilters.innerHTML = '';
+  for (const group of groups) {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = `chip${catalogArtistFilter === group.id ? ' active' : ''}`;
+    chip.textContent = group.label;
+    chip.addEventListener('click', () => {
+      catalogArtistFilter = group.id;
+      renderCatalogArtistFilters();
+      renderCatalogGrid();
+    });
+    dom.catalogArtistFilters.appendChild(chip);
+  }
 }
 
 function renderCatalogYearFilters() {
@@ -225,20 +252,25 @@ function renderCatalogYearFilters() {
 function renderCatalogGrid() {
   const query = dom.catalogSearchInput.value.trim().toLowerCase();
   const filtered = SONGS.filter((song) => {
+    if (catalogArtistFilter !== 'all' && songArtistGroup(song) !== catalogArtistFilter) return false;
     if (catalogYearFilter !== 'all' && song.year !== catalogYearFilter) return false;
     if (!query) return true;
+    const artistAliases =
+      songArtistGroup(song) === 'lilas' ? '幾田りら lilas ikuta ikura solo' : 'yoasobi';
     return (
       song.title.toLowerCase().includes(query) ||
       song.romajiTitle.toLowerCase().includes(query) ||
+      song.artist.toLowerCase().includes(query) ||
+      artistAliases.includes(query) ||
       String(song.year).includes(query)
     );
   });
 
-  dom.catalogCountLabel.textContent = `Showing ${filtered.length} of ${SONGS.length} Official Music Videos (2019–2026)`;
+  dom.catalogCountLabel.textContent = `Showing ${filtered.length} of ${SONGS.length} songs — YOASOBI + 幾田りら (ikura solo)`;
   dom.catalogGrid.innerHTML = '';
 
   if (filtered.length === 0) {
-    dom.catalogGrid.innerHTML = '<div class="search-result-meta">No matching YOASOBI MVs found.</div>';
+    dom.catalogGrid.innerHTML = '<div class="search-result-meta">No matching songs found.</div>';
     return;
   }
 
@@ -246,14 +278,21 @@ function renderCatalogGrid() {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = `catalog-card${song.id === state.songId ? ' active' : ''}`;
-    const engBadge = song.youtubeSources.some((s) => s.label.includes('English')) ? 'JP + EN' : 'JP MV';
+    const engBadge = song.youtubeSources.some((s) => s.label.includes('English'))
+      ? 'JP + EN'
+      : song.youtubeSources[0].label.includes('Live')
+        ? 'Live'
+        : song.youtubeSources[0].label.includes('clip')
+          ? 'Clip'
+          : 'JP MV';
+    const artistBadge = songArtistGroup(song) === 'lilas' ? '幾田りら' : 'YOASOBI';
     card.innerHTML = `
       <div class="catalog-card-main">
         <div class="catalog-card-jp">${song.title}</div>
         <div class="catalog-card-en">${song.romajiTitle}</div>
       </div>
       <div class="catalog-card-meta">
-        <span class="catalog-year">${song.year}</span>
+        <span class="catalog-year">${artistBadge} · ${song.year}</span>
         <span class="catalog-sources">${engBadge}</span>
       </div>
     `;
@@ -268,6 +307,8 @@ function renderCatalogGrid() {
 function openCatalogModal() {
   dom.catalogSearchInput.value = '';
   catalogYearFilter = 'all';
+  catalogArtistFilter = 'all';
+  renderCatalogArtistFilters();
   renderCatalogYearFilters();
   renderCatalogGrid();
   dom.catalogModal.showModal();

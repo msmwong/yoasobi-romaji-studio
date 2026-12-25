@@ -1,6 +1,8 @@
 /**
- * Complete YOASOBI Official Music Video catalog (37 Japanese Official MVs, 2019–2026)
- * sourced from @YOASOBI_Official, with English Version MVs & alternate IDs where available.
+ * YOASOBI Official Music Video catalog (37 Japanese Official MVs, 2019–2026)
+ * sourced from @YOASOBI_Official, with English Version MVs & alternate IDs where available,
+ * plus ikura's solo songs as 幾田りら / Lilas (21 songs) sourced from @Lilas_0925,
+ * with Unplugged / Live / THE FIRST TAKE alternates where the channel lists them.
  */
 export const SONGS = [
   // Starter favorites
@@ -533,6 +535,279 @@ export const SONGS = [
     accentSoft: 'rgba(249, 115, 22, 0.15)',
     youtubeSources: [{ id: 'K52lKbQymHg', label: 'Official MV' }],
     lrclib: { artist: 'YOASOBI', track: 'KILLA', fallbackQuery: 'YOASOBI KILLA' },
+  },
+
+  // -------------------------------------------------------------------------
+  // 幾田りら / Lilas Ikuta (ikura solo) — sourced from @Lilas_0925
+  // -------------------------------------------------------------------------
+
+  // Pinned solo starter
+  {
+    id: 'lilas-sparkle',
+    title: 'スパークル',
+    romajiTitle: 'Sparkle',
+    artist: '幾田りら (Lilas)',
+    year: 2022,
+    featured: true,
+    accent: '#f59e0b',
+    accentSoft: 'rgba(245, 158, 11, 0.15)',
+    youtubeSources: [
+      { id: 'q4CbHfW3Ji8', label: 'Official MV' },
+      { id: 'iMYj4IqPGq4', label: 'THE FIRST TAKE' },
+      { id: 'eBA3AzSVxBg', label: 'Unplugged' },
+    ],
+    lrclib: { artist: '幾田りら', track: 'スパークル', fallbackQuery: '幾田りら スパークル' },
+  },
+
+  // 2021
+  {
+    id: 'lilas-romance-no-yakusoku',
+    title: 'ロマンスの約束',
+    romajiTitle: 'Romance no Yakusoku',
+    artist: '幾田りら (Lilas)',
+    year: 2021,
+    accent: '#fb7185',
+    accentSoft: 'rgba(251, 113, 133, 0.15)',
+    youtubeSources: [{ id: 'OxAGbFzijx0', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: 'ロマンスの約束', fallbackQuery: '幾田りら ロマンスの約束' },
+  },
+  {
+    id: 'lilas-answer',
+    title: 'Answer',
+    romajiTitle: 'Answer',
+    artist: '幾田りら (Lilas)',
+    year: 2021,
+    accent: '#38bdf8',
+    accentSoft: 'rgba(56, 189, 248, 0.15)',
+    youtubeSources: [
+      { id: 'fmDB-HyPNYc', label: 'Official MV' },
+      { id: 'gTlpo5HIIZE', label: 'Unplugged' },
+      { id: 'soj7hY6QSUY', label: 'Live (SKETCH Tour)' },
+    ],
+    lrclib: { artist: '幾田りら', track: 'Answer', fallbackQuery: '幾田りら Answer' },
+  },
+
+  // 2022
+  {
+    id: 'lilas-lens',
+    title: 'レンズ',
+    romajiTitle: 'Lens (Renzu)',
+    artist: '幾田りら (Lilas)',
+    year: 2022,
+    accent: '#22c55e',
+    accentSoft: 'rgba(34, 197, 94, 0.15)',
+    youtubeSources: [
+      { id: 'tGj-dXAX590', label: 'Official MV' },
+      { id: 'x90-vUMKdx0', label: 'THE FIRST TAKE' },
+    ],
+    lrclib: { artist: '幾田りら', track: 'レンズ', fallbackQuery: '幾田りら レンズ' },
+  },
+  {
+    id: 'lilas-jump',
+    title: 'JUMP',
+    romajiTitle: 'JUMP',
+    artist: '幾田りら (Lilas)',
+    year: 2022,
+    accent: '#3b82f6',
+    accentSoft: 'rgba(59, 130, 246, 0.15)',
+    youtubeSources: [{ id: 'lMgTP2gGq94', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: 'JUMP', fallbackQuery: '幾田りら JUMP' },
+  },
+
+  // 2023
+  {
+    id: 'lilas-tanpopo',
+    title: '蒲公英',
+    romajiTitle: 'Tanpopo',
+    artist: '幾田りら (Lilas)',
+    year: 2023,
+    accent: '#eab308',
+    accentSoft: 'rgba(234, 179, 8, 0.15)',
+    youtubeSources: [{ id: 'nYT9RPNPlLI', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: '蒲公英', fallbackQuery: '幾田りら 蒲公英' },
+  },
+  {
+    id: 'lilas-circle',
+    title: 'サークル',
+    romajiTitle: 'Circle',
+    artist: '幾田りら (Lilas)',
+    year: 2023,
+    accent: '#14b8a6',
+    accentSoft: 'rgba(20, 184, 166, 0.15)',
+    youtubeSources: [{ id: 'X6A-TgDhFOg', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: 'サークル', fallbackQuery: '幾田りら サークル' },
+  },
+  {
+    id: 'lilas-midnight-talk',
+    title: 'Midnight Talk',
+    romajiTitle: 'Midnight Talk',
+    artist: '幾田りら (Lilas)',
+    year: 2023,
+    accent: '#6366f1',
+    accentSoft: 'rgba(99, 102, 241, 0.15)',
+    youtubeSources: [{ id: 'F7JbGkSMKCY', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: 'Midnight Talk', fallbackQuery: '幾田りら Midnight Talk' },
+  },
+  {
+    id: 'lilas-kichijoji',
+    title: '吉祥寺',
+    romajiTitle: 'Kichijoji',
+    artist: '幾田りら (Lilas)',
+    year: 2023,
+    accent: '#f97316',
+    accentSoft: 'rgba(249, 115, 22, 0.15)',
+    youtubeSources: [{ id: 'H3-kLPTFRyo', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: '吉祥寺', fallbackQuery: '幾田りら 吉祥寺' },
+  },
+  {
+    id: 'lilas-ps',
+    title: 'P.S.',
+    romajiTitle: 'P.S.',
+    artist: '幾田りら (Lilas)',
+    year: 2023,
+    accent: '#ec4899',
+    accentSoft: 'rgba(236, 72, 153, 0.15)',
+    youtubeSources: [{ id: 'uQEsu8tDT60', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: 'P.S.', fallbackQuery: '幾田りら P.S.' },
+  },
+  {
+    id: 'lilas-with',
+    title: 'With',
+    romajiTitle: 'With',
+    artist: '幾田りら (Lilas)',
+    year: 2023,
+    accent: '#0ea5e9',
+    accentSoft: 'rgba(14, 165, 233, 0.15)',
+    youtubeSources: [{ id: 'BMj3Wc9hHng', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: 'With', fallbackQuery: '幾田りら With' },
+  },
+
+  // 2024
+  {
+    id: 'lilas-seishun-ouka',
+    title: '青春謳歌',
+    romajiTitle: 'Seishun Ouka (feat. ano)',
+    artist: '幾田りら (Lilas)',
+    year: 2024,
+    accent: '#ef4444',
+    accentSoft: 'rgba(239, 68, 68, 0.15)',
+    youtubeSources: [
+      { id: 'VFu94eX2bYA', label: 'Official MV (feat. ano)' },
+      { id: 'BPTL0aawmXM', label: 'THE FIRST TAKE' },
+    ],
+    lrclib: { artist: '幾田りら', track: '青春謳歌', fallbackQuery: '幾田りら 青春謳歌 ano' },
+  },
+  {
+    id: 'lilas-humming',
+    title: 'ハミング',
+    romajiTitle: 'Humming',
+    artist: '幾田りら (Lilas)',
+    year: 2024,
+    accent: '#84cc16',
+    accentSoft: 'rgba(132, 204, 22, 0.15)',
+    youtubeSources: [{ id: 'wkS1bf7BLjs', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: 'ハミング', fallbackQuery: '幾田りら ハミング' },
+  },
+  {
+    id: 'lilas-sign',
+    title: 'Sign',
+    romajiTitle: 'Sign',
+    artist: '幾田りら (Lilas)',
+    year: 2024,
+    accent: '#a855f7',
+    accentSoft: 'rgba(168, 85, 247, 0.15)',
+    youtubeSources: [{ id: 'wwv0H5acMK4', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: 'Sign', fallbackQuery: '幾田りら Sign' },
+  },
+
+  // 2025
+  {
+    id: 'lilas-hyakka-ryouran',
+    title: '百花繚乱',
+    romajiTitle: 'Hyakka Ryouran',
+    artist: '幾田りら (Lilas)',
+    year: 2025,
+    accent: '#e11d48',
+    accentSoft: 'rgba(225, 29, 72, 0.15)',
+    youtubeSources: [
+      { id: '3Fz17pPuI4k', label: 'Official MV' },
+      { id: 'gPIUBG3fYko', label: 'Live (Laugh Tour)' },
+      { id: 'PJPDAnyTzuM', label: 'Live (Ska Para Arena)' },
+    ],
+    lrclib: { artist: '幾田りら', track: '百花繚乱', fallbackQuery: '幾田りら 百花繚乱' },
+  },
+  {
+    id: 'lilas-dreamer',
+    title: 'DREAMER',
+    romajiTitle: 'DREAMER',
+    artist: '幾田りら (Lilas)',
+    year: 2025,
+    accent: '#06b6d4',
+    accentSoft: 'rgba(6, 182, 212, 0.15)',
+    youtubeSources: [{ id: 'z3EcwZ6w_0Q', label: 'Live (Laugh Tour)' }],
+    lrclib: { artist: '幾田りら', track: 'DREAMER', fallbackQuery: '幾田りら DREAMER' },
+  },
+  {
+    id: 'lilas-koikaze',
+    title: '恋風',
+    romajiTitle: 'Koikaze',
+    artist: '幾田りら (Lilas)',
+    year: 2025,
+    accent: '#f472b6',
+    accentSoft: 'rgba(244, 114, 182, 0.15)',
+    youtubeSources: [
+      { id: 'bWlknrhWjVw', label: 'Official MV' },
+      { id: 'PA7WIiSycgE', label: 'THE FIRST TAKE' },
+      { id: 'hCvSnt9-7UA', label: 'Special Movie' },
+    ],
+    lrclib: { artist: '幾田りら', track: '恋風', fallbackQuery: '幾田りら 恋風' },
+  },
+  {
+    id: 'lilas-actor',
+    title: 'Actor',
+    romajiTitle: 'Actor',
+    artist: '幾田りら (Lilas)',
+    year: 2025,
+    accent: '#8b5cf6',
+    accentSoft: 'rgba(139, 92, 246, 0.15)',
+    youtubeSources: [{ id: 'fH8hLLww2JI', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: 'Actor', fallbackQuery: '幾田りら Actor' },
+  },
+  {
+    id: 'lilas-voyage',
+    title: 'Voyage',
+    romajiTitle: 'Voyage',
+    artist: '幾田りら (Lilas)',
+    year: 2025,
+    accent: '#0284c7',
+    accentSoft: 'rgba(2, 132, 199, 0.15)',
+    youtubeSources: [{ id: 'vYUmLvhUIAg', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: 'Voyage', fallbackQuery: '幾田りら Voyage' },
+  },
+
+  // 2026
+  {
+    id: 'lilas-puzzle',
+    title: 'パズル',
+    romajiTitle: 'Puzzle',
+    artist: '幾田りら (Lilas)',
+    year: 2026,
+    accent: '#10b981',
+    accentSoft: 'rgba(16, 185, 129, 0.15)',
+    youtubeSources: [{ id: 'V-lYssURuEQ', label: 'Official MV' }],
+    lrclib: { artist: '幾田りら', track: 'パズル', fallbackQuery: '幾田りら パズル' },
+  },
+  {
+    id: 'lilas-toki-ga-tomatta-hi',
+    title: '時が止まった日',
+    romajiTitle: 'Toki ga Tomatta Hi (with Fukase)',
+    artist: '幾田りら (Lilas)',
+    year: 2026,
+    accent: '#94a3b8',
+    accentSoft: 'rgba(148, 163, 184, 0.18)',
+    // Channel only has the 1:19 Special Movie clip, not a full-length MV.
+    youtubeSources: [{ id: 'kgEsMXe4Qys', label: 'Special Movie (1:19 clip)' }],
+    lrclib: { artist: '幾田りら', track: '時が止まった日', fallbackQuery: '幾田りら 時が止まった日' },
   },
 ];
 

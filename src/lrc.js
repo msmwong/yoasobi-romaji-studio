@@ -120,9 +120,11 @@ function scoreLrclibCandidate(item, song) {
   const artist = (item.artistName || '').toLowerCase();
   const track = (item.trackName || '').toLowerCase();
   if (artist.includes('yoasobi')) score += 25;
+  if (/幾田|lilas|ikuta/.test(artist)) score += 25;
   if (track.includes(song.lrclib.track.toLowerCase())) score += 20;
   if (/instrumental|inst\)|off vocal|karaoke/i.test(track)) score -= 40;
   if (/english\s*ver/i.test(track)) score -= 50;
+  if (/first take/i.test(track)) score -= 30;
   return score;
 }
 
@@ -183,9 +185,19 @@ export async function fetchLrclibForSong(song) {
     // Fall through to search endpoint
   }
 
-  // 3. Fallback to LRCLIB search endpoint with Japanese synced preference
-  const query = fallbackQuery || `${artist} ${track}`;
-  const results = await searchLrclib(query);
+  // 3. Fallback to LRCLIB search endpoint with Japanese synced preference.
+  // 幾田りら tracks are split on LRCLIB between 幾田りら and Lilas Ikuta
+  // artist names, so try both spellings before giving up.
+  const queries = [fallbackQuery || `${artist} ${track}`];
+  if (artist.includes('幾田')) queries.push(`Lilas Ikuta ${track}`);
+  if (/lilas|ikuta/i.test(artist)) queries.push(`幾田りら ${track}`);
+  let query = queries[0];
+  let results = [];
+  for (const q of [...new Set(queries)]) {
+    query = q;
+    results = await searchLrclib(q);
+    if (results.length > 0) break;
+  }
   if (results.length > 0) {
     const sorted = [...results].sort(
       (a, b) => scoreLrclibCandidate(b, song) - scoreLrclibCandidate(a, song)

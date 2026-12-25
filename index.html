@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>YOASOBI Romaji Studio — Karaoke Practice</title>
+    <title>YOASOBI + 幾田りら Romaji Studio — Karaoke Practice</title>
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta
       name="description"
-      content="Interactive YOASOBI Romaji Karaoke Practice Studio with YouTube & local MP3/M4A playback, live LRCLIB synced lyrics, in-browser Kuromoji Kanji-to-Hepburn Romaji, speed control, A-B loop, offset tuner, Tap-to-Sync, and Quiz Mask mode."
+      content="Interactive YOASOBI + 幾田りら (ikura solo) Romaji Karaoke Practice Studio with YouTube & local MP3/M4A playback, live LRCLIB synced lyrics, in-browser Kuromoji Kanji-to-Hepburn Romaji, speed control, A-B loop, offset tuner, Tap-to-Sync, and Quiz Mask mode."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +23,7 @@
           <div class="brand-mark" aria-hidden="true">♪</div>
           <div>
             <h1 class="brand-title">YOASOBI Romaji Studio</h1>
-            <p class="brand-sub">Karaoke Practice &amp; Live Kuromoji Hepburn Engine</p>
+            <p class="brand-sub">YOASOBI + ikura solo（幾田りら）· Karaoke Practice &amp; Live Kuromoji Hepburn Engine</p>
           </div>
         </div>
 
@@ -34,9 +34,9 @@
             type="button"
             id="btn-open-catalog"
             class="btn btn-soft btn-sm catalog-trigger"
-            title="Browse all YOASOBI Official MVs (/)"
+            title="Browse all YOASOBI + 幾田りら songs (/)"
           >
-            All 37 Official MVs ▾
+            All 58 Songs ▾
           </button>
           <span id="kuromoji-status" class="status-chip status-loading">
             <span class="status-dot"></span>
@@ -322,7 +322,7 @@
             <input
               id="lrclib-search-input"
               type="text"
-              placeholder="e.g. YOASOBI 群青"
+              placeholder="e.g. YOASOBI 群青 / 幾田りら スパークル"
               autocomplete="off"
             />
             <button type="button" id="btn-lrclib-search" class="btn btn-primary btn-sm">
@@ -356,13 +356,13 @@
       </div>
     </dialog>
 
-    <!-- All YOASOBI Official MVs Catalog Modal -->
+    <!-- Song Catalog Modal: YOASOBI + 幾田りら (ikura solo) -->
     <dialog id="catalog-modal" class="studio-modal catalog-modal">
       <div class="modal-card">
         <div class="modal-header">
           <div>
-            <h2>YOASOBI Official MV Catalog</h2>
-            <p class="modal-sub" id="catalog-count-label">37 Official Music Videos (2019–2026)</p>
+            <h2>Song Catalog</h2>
+            <p class="modal-sub" id="catalog-count-label">58 songs — YOASOBI + 幾田りら (ikura solo)</p>
           </div>
           <button type="button" id="btn-close-catalog" class="btn btn-ghost btn-sm" aria-label="Close">
             ✕
@@ -373,9 +373,10 @@
           <input
             id="catalog-search-input"
             type="search"
-            placeholder="Search by Japanese or Romaji title (e.g. アイドル, Kaibutsu, 2026)…"
+            placeholder="Search title, romaji or artist (e.g. アイドル, スパークル, ikura, 2025)…"
             autocomplete="off"
           />
+          <div id="catalog-artist-filters" class="year-filter-row"></div>
           <div id="catalog-year-filters" class="year-filter-row"></div>
         </div>
 

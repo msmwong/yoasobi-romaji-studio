@@ -81,9 +81,11 @@ test('LRC parser and serializer round-trip', () => {
   assert.match(out, /\[00:12\.50\] 沈むように溶けてゆくように/);
 });
 
-test('YOASOBI Official MV catalog integrity', async () => {
+test('YOASOBI + Lilas catalog integrity', async () => {
   const { SONGS } = await import('../src/songs.js');
-  assert.equal(SONGS.length, 37);
+  assert.equal(SONGS.length, 58);
+  assert.equal(SONGS.filter((s) => s.artist === 'YOASOBI').length, 37);
+  assert.equal(SONGS.filter((s) => s.artist.includes('幾田りら')).length, 21);
   const ids = new Set();
   for (const song of SONGS) {
     assert.ok(!ids.has(song.id), `Duplicate song id: ${song.id}`);

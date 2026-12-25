@@ -1,12 +1,13 @@
 # YOASOBI Romaji Studio
 
-A Vite + Vanilla JS Karaoke Practice Studio for YOASOBI songs, deployed to GitHub Pages.
+A Vite + Vanilla JS Karaoke Practice Studio for YOASOBI songs and ikura's solo songs as 幾田りら / Lilas, deployed to GitHub Pages.
 
 ## Features
 
-- **Complete YOASOBI Official MV Catalog (37 Songs, 2019–2026)**:
+- **Song Catalog (58 Songs: 37 YOASOBI + 21 幾田りら / Lilas solo)**:
   - Pinned starters: **群青 (Gunjou)** (`Y4nEEZwckuU`), **夜に駆ける (Yoru ni Kakeru)** (`vEyPvak2K9o` / `hKSMakt2D6Q` / `x8VYWazR5mE`), and **HEART BEAT** (`ZSr3P-Rn6x0` / `v_nK4peM1ak` / `OgLdEKnHD2Y`)
-  - Searchable, year-filterable catalog (`All 37 Official MVs` / press `/`) covering every Japanese Official MV from **夜に駆ける** (2019) through **KILLA** (2026), with English Version Official MVs attached as 1-click alternate sources where available.
+  - Searchable catalog (`All 58 Songs` / press `/`) with artist filter chips (**All / YOASOBI / 幾田りら・ikura solo**) and year filters, covering every Japanese YOASOBI Official MV from **夜に駆ける** (2019) through **KILLA** (2026), with English Version Official MVs attached as 1-click alternate sources where available.
+  - ikura solo catalog sourced from her official channel [@Lilas_0925](https://www.youtube.com/@Lilas_0925): **スパークル** (pinned tab), ロマンスの約束, Answer, レンズ, JUMP, 蒲公英, サークル, Midnight Talk, 吉祥寺, P.S., With, 青春謳歌 (feat. ano), ハミング, Sign, 百花繚乱, DREAMER (Live), 恋風, Actor, Voyage, パズル and 時が止まった日 (1:19 Special Movie clip — no full MV on the channel), with Unplugged / Live / THE FIRST TAKE alternates where available.
 - **Dual Media Engine**: YouTube IFrame API embed with instant alternate-video switching + Local MP3 / M4A / WAV / OGG file playback (stays 100% in-browser).
 - **Live Synced Lyrics**: Fetches time-synced LRC directly from [LRCLIB](https://lrclib.net), with built-in LRCLIB search and raw LRC editor.
 - **In-Browser Kuromoji Kanji → Modified Hepburn Romaji**:
