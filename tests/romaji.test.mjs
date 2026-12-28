@@ -4,7 +4,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import kuromoji from 'kuromoji';
-import { tokensToRomaji } from '../src/romaji.js';
+import { tokensToRomaji, convertLineWithTokenizer } from '../src/romaji.js';
 import { parseLrc, serializeLrc } from '../src/lrc.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -95,4 +95,18 @@ test('YOASOBI + Lilas catalog integrity', async () => {
       assert.match(src.id, /^[A-Za-z0-9_-]{11}$/, `Invalid YouTube ID ${src.id} on ${song.id}`);
     }
   }
+});
+
+test('no-tokenizer fallback never leaks kanji as romaji', () => {
+  const out = convertLineWithTokenizer(null, '過ぎる日々にあくびが出る');
+  assert.equal(out.pending, true);
+  assert.equal(out.romaji, '');
+  assert.doesNotMatch(out.romaji, /[\u4e00-\u9faf]/);
+});
+
+test('煌びやか does not leak raw 煌 into romaji', async () => {
+  const tokenizer = await buildTokenizer();
+  const out = convertLineWithTokenizer(tokenizer, '煌びやかな舞台');
+  assert.doesNotMatch(out.romaji, /[\u4e00-\u9faf]/);
+  assert.match(out.romaji, /kira biyaka/);
 });

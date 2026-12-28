@@ -14,6 +14,7 @@ A Vite + Vanilla JS Karaoke Practice Studio for YOASOBI songs and ikura's solo s
   - Patched `BrowserDictionaryLoader` detecting gzip magic bytes (`0x1f 0x8b`) so auto-decompressed `.dat.gz` responses on GitHub Pages / CDNs load without errors.
   - Cross-token `っ` / `ッ` gemination (including `tch` before `ch`, e.g. `言った` → `itta`, `待っちゃった` → `matchatta`).
   - Special readings (`二人` → `futari`, `一人` → `hitori`) and particle overrides (`は` → `wa`, `へ` → `e`, `を` → `o`).
+- **Romaji loading**: while the Kuromoji dictionary downloads, lyrics show a “Romaji loading…” banner instead of a kanji-mixed fallback line; loading auto-retries, the status chip is tap-to-retry on error, and a service worker caches the dictionary so repeat phone visits get romaji immediately. The kana (hiragana) line is on by default.
 - **Phone layout**: video panel locks to the top (compact once stuck) with the lyric offset tuner locked underneath it while lyrics scroll; toggle both with the 🔒 Video locked button, choice remembered
 - **Practice Tools**:
   - **Playback Speed**: `0.5x` – `1.0x` presets & fine slider

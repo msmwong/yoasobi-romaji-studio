@@ -839,6 +839,16 @@ kbd {
   min-width: 0;
 }
 
+.romaji-loading-banner {
+  padding: 10px 16px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+}
+
 .lyric-romaji {
   font-size: 1.18rem;
   font-weight: 600;

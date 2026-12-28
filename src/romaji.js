@@ -232,6 +232,12 @@ function preprocessTokens(rawTokens) {
       continue;
     }
 
+    // 煌びやか (kirabiyaka): Kuromoji splits 煌 with no reading, leaking it.
+    if (cur.surface_form === '煌' && (!cur.reading || cur.reading === '*')) {
+      tokens.push({ ...cur, reading: 'キラ', pronunciation: 'キラ' });
+      continue;
+    }
+
     if (cur.surface_form === '儘') {
       tokens.push({ ...cur, reading: 'ママ', pronunciation: 'ママ' });
       continue;
@@ -486,19 +492,25 @@ function loadKuromojiScript() {
 export function initKuromoji() {
   if (tokenizerPromise) return tokenizerPromise;
 
-  tokenizerPromise = loadKuromojiScript().then(
-    (kuromoji) =>
-      new Promise((resolve, reject) => {
-        kuromoji.builder({ dicPath: './dict/' }).build((err, tokenizer) => {
-          if (err) {
-            tokenizerPromise = null;
-            reject(err);
-          } else {
-            resolve(tokenizer);
-          }
-        });
-      })
-  );
+  tokenizerPromise = loadKuromojiScript()
+    .then(
+      (kuromoji) =>
+        new Promise((resolve, reject) => {
+          kuromoji.builder({ dicPath: './dict/' }).build((err, tokenizer) => {
+            if (err) {
+              reject(err);
+            } else {
+              resolve(tokenizer);
+            }
+          });
+        })
+    )
+    .catch((err) => {
+      // Allow a later retry to start fresh instead of re-awaiting a
+      // permanently rejected promise.
+      tokenizerPromise = null;
+      throw err;
+    });
 
   return tokenizerPromise;
 }
@@ -508,15 +520,10 @@ export function convertLineWithTokenizer(tokenizer, text) {
     return { romaji: '', hiragana: '', words: [] };
   }
   if (!tokenizer) {
-    // Fallback kana-only conversion while dictionary is still loading
-    const fallbackRomaji = kanaToHepburn(text);
-    const words = fallbackRomaji.split(/\s+/).filter(Boolean).map((w) => ({
-      surface: w,
-      reading: w,
-      romaji: w,
-      isPunctuation: isOnlyPunctuationOrSpace(w),
-    }));
-    return { romaji: fallbackRomaji, hiragana: katakanaToHiragana(text), words };
+    // Dictionary still loading (or failed): report pending instead of a
+    // kana-only fallback, which left kanji raw in the romaji line
+    // (e.g. 過ぎる日々 -> 過giruhibi) and read as "not romaji".
+    return { romaji: '', hiragana: '', words: [], pending: true };
   }
   const tokens = tokenizer.tokenize(text);
   return tokensToRomaji(tokens);

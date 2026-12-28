@@ -27,6 +27,7 @@ const state = {
   songId: SONGS[0].id,
   videoIndex: 0,
   tokenizer: null,
+  tokenizerError: false,
   rawLrc: '',
   lyricsSource: '',
   lines: [], // [{ time, text, romaji, hiragana, words }]
@@ -47,7 +48,7 @@ const state = {
     history: [], // stack of { index, prevTime }
   },
 
-  showKana: prefs.showKana ?? false,
+  showKana: prefs.showKana ?? true,
   autoScroll: prefs.autoScroll ?? true,
   videoLock: prefs.videoLock ?? true, // phone: pin video panel while lyrics scroll
   quizMode: prefs.quizMode ?? 'off', // 'off' | 'romaji' | 'partial' | 'kanji'
@@ -550,6 +551,14 @@ function renderLyricsStage() {
   }
 
   const frag = document.createDocumentFragment();
+  if (!state.tokenizer) {
+    const banner = document.createElement('div');
+    banner.className = 'romaji-loading-banner';
+    banner.textContent = state.tokenizerError
+      ? 'Romaji dictionary failed to load — tap “Kuromoji Error” at the top to retry. Japanese lyrics are shown below.'
+      : 'Romaji loading… (first visit downloads the dictionary; after that it is cached)';
+    frag.appendChild(banner);
+  }
   state.lines.forEach((line, idx) => {
     const row = document.createElement('div');
     row.className = 'lyric-line';
@@ -569,15 +578,16 @@ function renderLyricsStage() {
     const contentEl = document.createElement('div');
     contentEl.className = 'lyric-content';
 
-    const romajiEl = document.createElement('div');
-    romajiEl.className = 'lyric-romaji';
-    romajiEl.appendChild(renderRomajiTokens(line, idx));
-
     const jpEl = document.createElement('div');
     jpEl.className = 'lyric-jp';
     jpEl.appendChild(renderKanjiContent(line, idx));
 
-    contentEl.appendChild(romajiEl);
+    if (state.tokenizer) {
+      const romajiEl = document.createElement('div');
+      romajiEl.className = 'lyric-romaji';
+      romajiEl.appendChild(renderRomajiTokens(line, idx));
+      contentEl.appendChild(romajiEl);
+    }
     contentEl.appendChild(jpEl);
 
     if (state.showKana && line.hiragana) {
@@ -1241,24 +1251,49 @@ function bindEvents() {
 // Bootstrap
 // ---------------------------------------------------------------------------
 
+async function loadTokenizer(attempt = 0) {
+  dom.kuromojiStatus.className = 'status-chip status-loading';
+  dom.kuromojiStatus.querySelector('.status-label').textContent =
+    attempt > 0 ? 'Retrying romaji…' : 'Loading Kuromoji…';
+  try {
+    const tokenizer = await initKuromoji();
+    state.tokenizer = tokenizer;
+    state.tokenizerError = false;
+    dom.kuromojiStatus.className = 'status-chip status-ready';
+    dom.kuromojiStatus.querySelector('.status-label').textContent = 'Kuromoji Ready';
+    reconvertAllLyrics();
+  } catch (err) {
+    console.error('[Kuromoji] Initialization failed:', err);
+    if (attempt < 2) {
+      // Dictionary is ~17MB; a slow/flaky phone connection can drop it.
+      setTimeout(() => loadTokenizer(attempt + 1), 1500 * (attempt + 1));
+      return;
+    }
+    state.tokenizerError = true;
+    dom.kuromojiStatus.className = 'status-chip status-error';
+    dom.kuromojiStatus.querySelector('.status-label').textContent =
+      'Kuromoji Error — tap to retry';
+    dom.kuromojiStatus.title = 'Romaji dictionary failed to load. Tap to retry.';
+    renderLyricsStage();
+  }
+}
+
 async function bootstrap() {
   bindEvents();
   setSpeed(state.speed);
   selectSong(state.songId);
   requestAnimationFrame(tick);
 
-  // Initialize in-browser Kuromoji dictionary asynchronously
-  try {
-    const tokenizer = await initKuromoji();
-    state.tokenizer = tokenizer;
-    dom.kuromojiStatus.className = 'status-chip status-ready';
-    dom.kuromojiStatus.querySelector('.status-label').textContent = 'Kuromoji Ready';
-    reconvertAllLyrics();
-  } catch (err) {
-    console.error('[Kuromoji] Initialization failed:', err);
-    dom.kuromojiStatus.className = 'status-chip status-error';
-    dom.kuromojiStatus.querySelector('.status-label').textContent = 'Kuromoji Error';
+  // Cache the Kuromoji dictionary + vendor script so repeat visits on
+  // phone get romaji immediately instead of re-downloading ~17MB.
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
+
+  dom.kuromojiStatus.addEventListener('click', () => {
+    if (!state.tokenizer) loadTokenizer();
+  });
+  loadTokenizer();
 }
 
 bootstrap();

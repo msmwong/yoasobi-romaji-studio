@@ -39,13 +39,21 @@ export function saveSongSettings(songId, partial) {
 }
 
 export function getStudioPrefs() {
-  return readJson('prefs', {
+  const prefs = readJson('prefs', {
     showRomaji: true,
-    showKana: false,
+    showKana: true,
     autoScroll: true,
     quizMode: 'off', // 'off' | 'romaji' | 'partial' | 'kanji'
     speed: 1.0,
   });
+  // One-time migration (2026-12-28): kana line on by default so kanji-heavy
+  // lyrics are readable while learning; respect the toggle after this.
+  if (!prefs.kanaDefaultV2) {
+    prefs.showKana = true;
+    prefs.kanaDefaultV2 = true;
+    writeJson('prefs', prefs);
+  }
+  return prefs;
 }
 
 export function saveStudioPrefs(partial) {
