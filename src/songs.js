@@ -1,5 +1,6 @@
 /**
- * YOASOBI Official Music Video catalog (37 Japanese Official MVs, 2019–2026)
+ * YOASOBI Official Music Video catalog (37 Japanese Official MVs, 2019–2026,
+ * plus the 会心の一撃 RADWIMPS-cover live)
  * sourced from @YOASOBI_Official, with English Version MVs & alternate IDs where available,
  * plus ikura's solo songs as 幾田りら / Lilas (21 songs) sourced from @Lilas_0925,
  * with Unplugged / Live / THE FIRST TAKE alternates where the channel lists them.
@@ -592,6 +593,25 @@ export const SONGS = [
       { id: '1n-iLgXo9aY', label: 'Live · Asia Tour Seoul' },
     ],
     lrclib: { artist: 'YOASOBI', track: 'KILLA', fallbackQuery: 'YOASOBI KILLA' },
+  },
+
+  {
+    id: 'kaishin-no-ichigeki',
+    title: '会心の一撃',
+    romajiTitle: 'Kaishin no Ichigeki (RADWIMPS cover)',
+    artist: 'YOASOBI',
+    year: 2025,
+    accent: '#0ea5e9',
+    accentSoft: 'rgba(14, 165, 233, 0.15)',
+    youtubeSources: [
+      { id: 'ayuIpotBXNk', label: 'Live · Yokohama Arena (Cover)', startAt: 379 },
+    ],
+    lrclib: {
+      id: 7682740,
+      artist: 'RADWIMPS',
+      track: '会心の一撃',
+      fallbackQuery: 'RADWIMPS 会心の一撃',
+    },
   },
 
   // -------------------------------------------------------------------------

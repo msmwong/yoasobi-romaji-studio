@@ -83,8 +83,8 @@ test('LRC parser and serializer round-trip', () => {
 
 test('YOASOBI + Lilas catalog integrity', async () => {
   const { SONGS } = await import('../src/songs.js');
-  assert.equal(SONGS.length, 58);
-  assert.equal(SONGS.filter((s) => s.artist === 'YOASOBI').length, 37);
+  assert.equal(SONGS.length, 59);
+  assert.equal(SONGS.filter((s) => s.artist === 'YOASOBI').length, 38);
   assert.equal(SONGS.filter((s) => s.artist.includes('幾田りら')).length, 21);
   const ids = new Set();
   for (const song of SONGS) {

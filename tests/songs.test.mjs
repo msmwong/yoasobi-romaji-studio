@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SONGS } from '../src/songs.js';
 
-test('catalog has 37 YOASOBI + 21 Lilas solo songs with unique ids', () => {
-  assert.equal(SONGS.filter((s) => s.artist === 'YOASOBI').length, 37);
+test('catalog has 38 YOASOBI + 21 Lilas solo songs with unique ids', () => {
+  assert.equal(SONGS.filter((s) => s.artist === 'YOASOBI').length, 38);
   assert.equal(SONGS.filter((s) => s.artist.includes('幾田りら')).length, 21);
   assert.equal(new Set(SONGS.map((s) => s.id)).size, SONGS.length);
 });
@@ -33,9 +33,9 @@ test('YOASOBI concert/live alternate sources from official channel', () => {
   const live = yoasobi.flatMap((s) =>
     s.youtubeSources.filter((v) => v.label.startsWith('Live')).map((v) => ({ song: s.id, ...v })),
   );
-  // 44 live sources across 28 songs (Live playlist + CDTV, checked 2026-12-29)
-  assert.equal(live.length, 44);
-  assert.equal(new Set(live.map((v) => v.song)).size, 28);
+  // 45 live sources across 29 songs (Live playlist + CDTV + 会心の一撃 cover, checked 2026-12-29)
+  assert.equal(live.length, 45);
+  assert.equal(new Set(live.map((v) => v.song)).size, 29);
   // No duplicate video ids anywhere in the catalog
   const allIds = SONGS.flatMap((s) => s.youtubeSources.map((v) => v.id));
   assert.equal(new Set(allIds).size, allIds.length);

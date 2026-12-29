@@ -349,6 +349,14 @@ function parseYouTubeVideoId(raw) {
   return match ? match[1] : null;
 }
 
+// Some live videos have a long MC before the song (e.g. 会心の一撃):
+// source.startAt skips it, and lyric timing runs relative to that point.
+function currentSourceStartAt() {
+  if (state.customVideoId) return 0;
+  const song = getSongById(state.songId);
+  return song?.youtubeSources[state.videoIndex]?.startAt || 0;
+}
+
 function renderYouTubeSources(song) {
   dom.ytSourceRow.innerHTML = '';
   song.youtubeSources.forEach((src, idx) => {
@@ -363,7 +371,7 @@ function renderYouTubeSources(song) {
       dom.ytCustomInput.value = '';
       dom.ytErrorBanner.classList.add('hidden');
       renderYouTubeSources(song);
-      player.loadYouTubeVideo(src.id);
+      player.loadYouTubeVideo(src.id, src.startAt || 0);
     });
     dom.ytSourceRow.appendChild(chip);
   });
@@ -380,7 +388,10 @@ function renderYouTubeSources(song) {
       dom.ytCustomInput.value = '';
       dom.ytErrorBanner.classList.add('hidden');
       renderYouTubeSources(song);
-      player.loadYouTubeVideo(song.youtubeSources[state.videoIndex].id);
+      player.loadYouTubeVideo(
+        song.youtubeSources[state.videoIndex].id,
+        song.youtubeSources[state.videoIndex].startAt || 0,
+      );
     });
     dom.ytSourceRow.appendChild(customChip);
   }
@@ -412,7 +423,10 @@ async function selectSong(songId, { forceRefetch = false } = {}) {
   dom.ytErrorBanner.classList.add('hidden');
 
   const videoId = state.customVideoId || song.youtubeSources[state.videoIndex].id;
-  player.loadYouTubeVideo(videoId);
+  player.loadYouTubeVideo(
+    videoId,
+    state.customVideoId ? 0 : song.youtubeSources[state.videoIndex].startAt || 0,
+  );
 
   // Load lyrics: use saved custom/synced LRC unless forceRefetch is requested
   if (!forceRefetch && saved.customLrc) {
@@ -618,7 +632,7 @@ function renderLyricsStage() {
       }
       if (line.time !== null && Number.isFinite(line.time)) {
         // Seek to line timestamp compensated by offset
-        player.seekTo(Math.max(0, line.time - state.offset));
+        player.seekTo(Math.max(0, line.time - state.offset + currentSourceStartAt()));
         player.play();
       }
     });
@@ -813,7 +827,7 @@ function updateTapSyncUI() {
 function stampCurrentLine() {
   if (!state.tapSync.active || state.tapSync.cursor >= state.lines.length) return;
   const idx = state.tapSync.cursor;
-  const now = Math.round(player.getCurrentTime() * 100) / 100;
+  const now = Math.round((player.getCurrentTime() - currentSourceStartAt()) * 100) / 100;
   state.tapSync.history.push({ index: idx, prevTime: state.lines[idx].time });
   state.lines[idx].time = now;
 
@@ -906,7 +920,7 @@ function tick() {
 
   // Update active lyric line (unless Tap-to-Sync is active)
   if (!state.tapSync.active && state.lines.length > 0) {
-    const effectiveTime = current + state.offset;
+    const effectiveTime = current - currentSourceStartAt() + state.offset;
     const activeIdx = findActiveLineIndex(effectiveTime);
     updateActiveLyricHighlight(activeIdx);
   }

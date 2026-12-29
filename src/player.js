@@ -72,14 +72,14 @@ export class StudioPlayer {
     });
   }
 
-  async initYouTube(videoId) {
+  async initYouTube(videoId, startAt = 0) {
     this.currentVideoId = videoId;
     this.pendingVideoId = videoId;
 
     const YT = await loadYouTubeIframeAPI();
     if (this.ytPlayer) {
       if (this.ytReady) {
-        this.ytPlayer.cueVideoById(videoId);
+        this.ytPlayer.cueVideoById({ videoId, startSeconds: startAt });
         this.ytPlayer.setPlaybackRate(this.playbackRate);
       }
       return;
@@ -90,6 +90,7 @@ export class StudioPlayer {
       width: '100%',
       height: '100%',
       playerVars: {
+        start: Math.floor(startAt) || undefined,
         rel: 0,
         modestbranding: 1,
         playsinline: 1,
@@ -99,7 +100,10 @@ export class StudioPlayer {
         onReady: () => {
           this.ytReady = true;
           if (this.pendingVideoId && this.pendingVideoId !== videoId) {
-            this.ytPlayer.cueVideoById(this.pendingVideoId);
+            this.ytPlayer.cueVideoById({
+              videoId: this.pendingVideoId,
+              startSeconds: this.pendingStartAt || 0,
+            });
           }
           this.ytPlayer.setPlaybackRate(this.playbackRate);
           this.onReady({ mode: 'youtube', duration: this.getDuration() });
@@ -133,16 +137,17 @@ export class StudioPlayer {
     this.onStateChange({ isPlaying: false });
   }
 
-  loadYouTubeVideo(videoId) {
+  loadYouTubeVideo(videoId, startAt = 0) {
     this.currentVideoId = videoId;
     this.pendingVideoId = videoId;
+    this.pendingStartAt = startAt;
     if (this.ytPlayer && this.ytReady) {
-      this.ytPlayer.cueVideoById(videoId);
+      this.ytPlayer.cueVideoById({ videoId, startSeconds: startAt });
       this.ytPlayer.setPlaybackRate(this.playbackRate);
       this.isPlaying = false;
       this.onStateChange({ isPlaying: false });
     } else {
-      this.initYouTube(videoId);
+      this.initYouTube(videoId, startAt);
     }
   }
 
