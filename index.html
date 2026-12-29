@@ -165,28 +165,31 @@
             </div>
           </section>
 
-          <!-- Practice Tools: Speed, A-B Loop, Offset -->
+          <!-- Practice Tools: Offset, A-B Loop, Speed -->
           <section class="panel tools-panel">
-            <!-- Speed 0.5x - 1.0x -->
-            <div class="tool-group">
+            <!-- Offset Tuner -->
+            <div id="offset-sticky-sentinel" aria-hidden="true"></div>
+            <div class="tool-group offset-group" id="offset-group">
               <div class="tool-label-row">
-                <label for="speed-slider" class="tool-title">Playback Speed</label>
-                <span id="speed-value" class="mono tool-readout">1.00×</span>
+                <label for="offset-slider" class="tool-title">Lyric Offset Tuner</label>
+                <span id="offset-value" class="mono tool-readout">0.00s</span>
               </div>
               <input
                 type="range"
-                id="speed-slider"
-                min="0.5"
-                max="1.0"
+                id="offset-slider"
+                min="-50"
+                max="50"
                 step="0.05"
-                value="1.0"
+                value="0"
               />
-              <div class="preset-row" id="speed-presets">
-                <button type="button" class="chip" data-speed="0.5">0.5×</button>
-                <button type="button" class="chip" data-speed="0.65">0.65×</button>
-                <button type="button" class="chip" data-speed="0.75">0.75×</button>
-                <button type="button" class="chip" data-speed="0.85">0.85×</button>
-                <button type="button" class="chip active" data-speed="1">1.0×</button>
+              <div class="offset-buttons">
+                <button type="button" class="chip" data-offset-delta="-5">−5s</button>
+                <button type="button" class="chip" data-offset-delta="-0.5">−0.5s</button>
+                <button type="button" class="chip" data-offset-delta="-0.1">−0.1s</button>
+                <button type="button" id="btn-offset-reset" class="chip">Reset</button>
+                <button type="button" class="chip" data-offset-delta="0.1">+0.1s</button>
+                <button type="button" class="chip" data-offset-delta="0.5">+0.5s</button>
+                <button type="button" class="chip" data-offset-delta="5">+5s</button>
               </div>
             </div>
 
@@ -212,29 +215,26 @@
               </div>
             </div>
 
-            <!-- Offset Tuner -->
-            <div id="offset-sticky-sentinel" aria-hidden="true"></div>
-            <div class="tool-group offset-group" id="offset-group">
+            <!-- Speed 0.5x - 1.0x -->
+            <div class="tool-group">
               <div class="tool-label-row">
-                <label for="offset-slider" class="tool-title">Lyric Offset Tuner</label>
-                <span id="offset-value" class="mono tool-readout">0.00s</span>
+                <label for="speed-slider" class="tool-title">Playback Speed</label>
+                <span id="speed-value" class="mono tool-readout">1.00×</span>
               </div>
               <input
                 type="range"
-                id="offset-slider"
-                min="-50"
-                max="50"
+                id="speed-slider"
+                min="0.5"
+                max="1.0"
                 step="0.05"
-                value="0"
+                value="1.0"
               />
-              <div class="offset-buttons">
-                <button type="button" class="chip" data-offset-delta="-5">−5s</button>
-                <button type="button" class="chip" data-offset-delta="-0.5">−0.5s</button>
-                <button type="button" class="chip" data-offset-delta="-0.1">−0.1s</button>
-                <button type="button" id="btn-offset-reset" class="chip">Reset</button>
-                <button type="button" class="chip" data-offset-delta="0.1">+0.1s</button>
-                <button type="button" class="chip" data-offset-delta="0.5">+0.5s</button>
-                <button type="button" class="chip" data-offset-delta="5">+5s</button>
+              <div class="preset-row" id="speed-presets">
+                <button type="button" class="chip" data-speed="0.5">0.5×</button>
+                <button type="button" class="chip" data-speed="0.65">0.65×</button>
+                <button type="button" class="chip" data-speed="0.75">0.75×</button>
+                <button type="button" class="chip" data-speed="0.85">0.85×</button>
+                <button type="button" class="chip active" data-speed="1">1.0×</button>
               </div>
             </div>
 
