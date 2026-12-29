@@ -71,6 +71,7 @@ const dom = {
   playerPanel: $('player-panel'),
   playerStickySentinel: $('player-sticky-sentinel'),
   btnToggleVideoLock: $('btn-toggle-video-lock'),
+  btnFullscreen: $('btn-fullscreen'),
   offsetGroup: $('offset-group'),
   offsetStickySentinel: $('offset-sticky-sentinel'),
 
@@ -1113,6 +1114,29 @@ function bindEvents() {
     dom.btnToggleAutoscroll.classList.toggle('active', state.autoScroll);
     saveStudioPrefs({ autoScroll: state.autoScroll });
   });
+
+  // Fullscreen karaoke (desktop): video fills the screen, lyrics overlay
+  // near the bottom. Works from the Fullscreen button (element fullscreen)
+  // and from Chrome's own F11 (display-mode: fullscreen).
+  const fsDisplayMode = window.matchMedia('(display-mode: fullscreen)');
+  const syncFullscreenClass = () => {
+    const on = Boolean(document.fullscreenElement) || fsDisplayMode.matches;
+    document.body.classList.toggle('fs-karaoke', on);
+    if (on) {
+      const row = dom.lyricsStage.querySelector('.lyric-line.active');
+      if (row) setTimeout(() => row.scrollIntoView({ block: 'center' }), 60);
+    }
+  };
+  dom.btnFullscreen?.addEventListener('click', () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen?.();
+    } else {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    }
+  });
+  document.addEventListener('fullscreenchange', syncFullscreenClass);
+  fsDisplayMode.addEventListener?.('change', syncFullscreenClass);
+  syncFullscreenClass();
 
   // Video lock (phone layout): sticky player panel + compact once stuck
   const applyVideoLock = () => {

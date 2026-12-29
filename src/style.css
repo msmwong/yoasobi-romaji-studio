@@ -1292,3 +1292,162 @@ kbd {
     font-size: 1.14rem;
   }
 }
+
+
+/* ---------------------------------------------------------------------------
+   Fullscreen karaoke (desktop Chrome): video fills the screen, lyrics sit
+   as a large overlay near the bottom. Triggered by the Fullscreen button
+   (element fullscreen) or Chrome F11 — JS toggles body.fs-karaoke.
+   --------------------------------------------------------------------------- */
+body.fs-karaoke {
+  overflow: hidden;
+  background: #000;
+}
+
+body.fs-karaoke .studio-shell {
+  padding: 0;
+  max-width: none;
+}
+
+body.fs-karaoke .studio-header,
+body.fs-karaoke .panel-header,
+body.fs-karaoke .yt-source-row,
+body.fs-karaoke .yt-custom-form,
+body.fs-karaoke .lyrics-toolbar,
+body.fs-karaoke .tap-sync-bar,
+body.fs-karaoke .tools-panel .tool-group:not(.offset-group),
+body.fs-karaoke .shortcuts-hint,
+body.fs-karaoke .lyric-time {
+  display: none;
+}
+
+body.fs-karaoke .studio-main {
+  display: block;
+}
+
+body.fs-karaoke .control-column {
+  position: static;
+}
+
+body.fs-karaoke .player-panel,
+body.fs-karaoke .tools-panel {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+/* Video full-bleed behind everything */
+body.fs-karaoke .yt-frame-wrap {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  aspect-ratio: auto;
+  border: none;
+  border-radius: 0;
+  z-index: 0;
+}
+
+/* Transport floats at the top, visible on hover */
+body.fs-karaoke .transport {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(720px, 92vw);
+  z-index: 3;
+  padding: 10px 16px;
+  border-radius: 0 0 14px 14px;
+  background: rgba(8, 10, 16, 0.72);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+body.fs-karaoke .transport:hover {
+  opacity: 1;
+}
+
+/* Offset tuner floats top-right, visible on hover */
+body.fs-karaoke .offset-group {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 300px;
+  z-index: 3;
+  padding: 12px 16px;
+  border-radius: 0 0 0 14px;
+  background: rgba(8, 10, 16, 0.72);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+body.fs-karaoke .offset-group:hover {
+  opacity: 1;
+}
+
+/* Lyrics overlay anchored to the bottom of the screen */
+body.fs-karaoke .lyrics-column {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 42vh;
+  min-height: 0;
+  max-height: none;
+  z-index: 2;
+  border: none;
+  border-radius: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.55) 34%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+body.fs-karaoke .lyrics-stage {
+  padding: 16vh 6vw 6vh;
+  gap: 10px;
+  scrollbar-width: none;
+}
+
+body.fs-karaoke .lyrics-stage::-webkit-scrollbar {
+  display: none;
+}
+
+body.fs-karaoke .lyric-line {
+  grid-template-columns: minmax(0, 1fr);
+  text-align: center;
+  padding: 8px 12px;
+  opacity: 0.38;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  pointer-events: auto;
+}
+
+body.fs-karaoke .lyric-line.past {
+  opacity: 0.22;
+}
+
+body.fs-karaoke .lyric-line.active {
+  background: transparent;
+  border-color: transparent;
+  opacity: 1;
+}
+
+body.fs-karaoke .lyric-romaji {
+  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+  line-height: 1.35;
+}
+
+body.fs-karaoke .lyric-line.active .lyric-romaji {
+  font-size: clamp(1.9rem, 4.2vw, 3.2rem);
+}
+
+body.fs-karaoke .lyric-jp {
+  font-size: clamp(1.1rem, 2.2vw, 1.7rem);
+}
+
+body.fs-karaoke .lyric-kana {
+  font-size: clamp(0.95rem, 1.8vw, 1.35rem);
+}

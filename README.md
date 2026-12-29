@@ -20,6 +20,7 @@ A Vite + Vanilla JS Karaoke Practice Studio for YOASOBI songs and ikura's solo s
   - **Playback Speed**: `0.5x` – `1.0x` presets & fine slider
   - **A-B Loop**: Set A / Set B / Toggle / Clear with visual range marker on the scrub bar
   - **Offset Tuner**: `−50.0s` to `+50.0s` fine alignment saved per song
+  - **Fullscreen Karaoke** (⛶ button in the header, or Chrome F11): video fills the screen with large lyrics overlaid near the bottom; transport and offset tuner float at the top on hover, Esc exits
   - **Tap-to-Sync**: Interactive line stamping (`Space` / `Enter`), Undo, Save, and `.lrc` export
   - **Quiz Mask Mode**: Hide Romaji, Mask 50% Words, or Hide Kanji with click-to-reveal tokens
 
