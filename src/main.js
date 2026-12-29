@@ -1119,8 +1119,11 @@ function bindEvents() {
   // near the bottom. Works from the Fullscreen button (element fullscreen)
   // and from Chrome's own F11 (display-mode: fullscreen).
   const fsDisplayMode = window.matchMedia('(display-mode: fullscreen)');
+  // ?fs=1 forces the fullscreen layout for preview/testing without
+  // entering real fullscreen.
+  const fsPreview = new URLSearchParams(window.location.search).has('fs');
   const syncFullscreenClass = () => {
-    const on = Boolean(document.fullscreenElement) || fsDisplayMode.matches;
+    const on = fsPreview || Boolean(document.fullscreenElement) || fsDisplayMode.matches;
     document.body.classList.toggle('fs-karaoke', on);
     if (on) {
       const row = dom.lyricsStage.querySelector('.lyric-line.active');
