@@ -772,7 +772,7 @@ function clearAbLoop() {
 }
 
 function setOffset(seconds) {
-  const clamped = Math.round(Math.min(60, Math.max(-60, seconds)) * 100) / 100;
+  const clamped = Math.round(Math.min(80, Math.max(-80, seconds)) * 100) / 100;
   state.offset = clamped;
   saveSongSettings(state.songId, { offset: clamped });
   updateOffsetUI();
