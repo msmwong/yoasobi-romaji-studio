@@ -263,7 +263,12 @@ function renderCatalogGrid() {
       song.romajiTitle.toLowerCase().includes(query) ||
       song.artist.toLowerCase().includes(query) ||
       artistAliases.includes(query) ||
-      String(song.year).includes(query)
+      String(song.year).includes(query) ||
+      song.youtubeSources.some(
+        (s) =>
+          s.label.toLowerCase().includes(query) ||
+          (s.label.includes('Live') && 'concert live'.includes(query)),
+      )
     );
   });
 
@@ -279,13 +284,18 @@ function renderCatalogGrid() {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = `catalog-card${song.id === state.songId ? ' active' : ''}`;
+    const hasLive = song.youtubeSources.some((s) => s.label.includes('Live'));
     const engBadge = song.youtubeSources.some((s) => s.label.includes('English'))
-      ? 'JP + EN'
+      ? hasLive
+        ? 'JP + EN + Live'
+        : 'JP + EN'
       : song.youtubeSources[0].label.includes('Live')
         ? 'Live'
         : song.youtubeSources[0].label.includes('clip')
           ? 'Clip'
-          : 'JP MV';
+          : hasLive
+            ? 'JP MV + Live'
+            : 'JP MV';
     const artistBadge = songArtistGroup(song) === 'lilas' ? '幾田りら' : 'YOASOBI';
     card.innerHTML = `
       <div class="catalog-card-main">

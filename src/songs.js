@@ -3,6 +3,10 @@
  * sourced from @YOASOBI_Official, with English Version MVs & alternate IDs where available,
  * plus ikura's solo songs as 幾田りら / Lilas (21 songs) sourced from @Lilas_0925,
  * with Unplugged / Live / THE FIRST TAKE alternates where the channel lists them.
+ * YOASOBI songs also carry concert/live alternate sources from the official
+ * channel's Live playlist (Budokan, Tokyo Dome, Asia Tour, Clockenflap, ...)
+ * plus CDTV live performances, appended after MV/English sources so saved
+ * per-song video choices keep pointing at the same video.
  */
 export const SONGS = [
   // Starter favorites
@@ -18,6 +22,9 @@ export const SONGS = [
     youtubeSources: [
       { id: 'Y4nEEZwckuU', label: 'Official MV' },
       { id: 'L8hMN2UAPxs', label: 'English Ver. (Blue)' },
+      { id: 'oZxD1_kXN0I', label: 'Live · Asia Tour Seoul' },
+      { id: 'qd1OyC3OMEI', label: 'Live · Budokan' },
+      { id: 'ng08QQvjV0U', label: 'Live · SING YOUR WORLD' },
     ],
     lrclib: { artist: 'YOASOBI', track: '群青', fallbackQuery: 'YOASOBI 群青' },
   },
@@ -35,6 +42,7 @@ export const SONGS = [
       { id: 'hKSMakt2D6Q', label: 'Video 2' },
       { id: 'x8VYWazR5mE', label: 'Official MV' },
       { id: 'b3K61cQ8_fg', label: 'English Ver. (Into The Night)' },
+      { id: '_ZtBv0hTm1w', label: 'Live · ROCK IN JAPAN 2022' },
     ],
     lrclib: { id: 959121, artist: 'YOASOBI', track: '夜に駆ける', fallbackQuery: 'YOASOBI 夜に駆ける' },
   },
@@ -50,8 +58,9 @@ export const SONGS = [
     youtubeSources: [
       { id: 'ZSr3P-Rn6x0', label: 'Official MV' },
       { id: 'v_nK4peM1ak', label: 'Video 2' },
-      { id: 'OgLdEKnHD2Y', label: 'Video 3 (Live)' },
+      { id: 'OgLdEKnHD2Y', label: 'Live · ZEPP TOUR 2024' },
       { id: 'pZuQETh3FoI', label: 'English Ver.' },
+      { id: 'vuEl3u-va-k', label: 'Live · Asia Tour Singapore' },
     ],
     lrclib: { artist: 'YOASOBI', track: 'HEART BEAT', fallbackQuery: 'YOASOBI HEART BEAT' },
   },
@@ -68,6 +77,8 @@ export const SONGS = [
     youtubeSources: [
       { id: 'sAuEeM_6zpk', label: 'Official MV' },
       { id: 'o0m6gOr-C04', label: 'English Ver. (Tracing A Dream)' },
+      { id: '69EftbJEWY8', label: 'Live · KEEP OUT THEATER' },
+      { id: 'qVsUPOH8uT4', label: 'Live · CDTV Toyota Arena' },
     ],
     lrclib: { artist: 'YOASOBI', track: 'あの夢をなぞって', fallbackQuery: 'YOASOBI あの夢をなぞって' },
   },
@@ -96,6 +107,8 @@ export const SONGS = [
     youtubeSources: [
       { id: '8iuLXODzL04', label: 'Official MV' },
       { id: 'pwHDdcVDi_I', label: "English Ver. (Haven't)" },
+      { id: 'KS-68n34dGU', label: 'Live · SING YOUR WORLD' },
+      { id: '1jCuCpYB7Sg', label: 'Live · Asia Tour Seoul' },
     ],
     lrclib: { artist: 'YOASOBI', track: 'たぶん', fallbackQuery: 'YOASOBI たぶん' },
   },
@@ -126,6 +139,8 @@ export const SONGS = [
     youtubeSources: [
       { id: 'dy90tA3TT1c', label: 'Official MV' },
       { id: 'Eoe5IZHbarQ', label: 'English Ver. (Monster)' },
+      { id: 'MCniEJSh12U', label: 'Live · Budokan' },
+      { id: 'bpPAGp2zAws', label: 'Live · Budokan (Monster)' },
     ],
     lrclib: { artist: 'YOASOBI', track: '怪物', fallbackQuery: 'YOASOBI 怪物' },
   },
@@ -156,6 +171,7 @@ export const SONGS = [
       { id: 'EaA6NlH80wg', label: 'THE FIRST TAKE' },
       { id: 'VyvhvlYvRnc', label: 'Official MV' },
       { id: 'iikBL2cyn4E', label: 'English Ver. (Comet)' },
+      { id: 'sSmba3k5JZY', label: 'Live · Budokan' },
     ],
     lrclib: { artist: 'YOASOBI', track: '優しい彗星', fallbackQuery: 'YOASOBI 優しい彗星' },
   },
@@ -184,6 +200,7 @@ export const SONGS = [
     youtubeSources: [
       { id: 'nhOhFOoURnE', label: 'Official MV' },
       { id: 'BS5YyieaXgc', label: 'English Ver. (RGB)' },
+      { id: 'mtak9YCRdRo', label: 'Live · Budokan' },
     ],
     lrclib: { artist: 'YOASOBI', track: '三原色', fallbackQuery: 'YOASOBI 三原色' },
   },
@@ -226,6 +243,7 @@ export const SONGS = [
     youtubeSources: [
       { id: 'qDL3zhB8-MM', label: 'Official MV' },
       { id: 'eNuUEB_NDms', label: 'English Ver. (The Swallow)' },
+      { id: 'Vj0XVqc3bvE', label: 'Live · Budokan' },
     ],
     lrclib: { artist: 'YOASOBI', track: 'ツバメ', fallbackQuery: 'YOASOBI ツバメ' },
   },
@@ -240,6 +258,7 @@ export const SONGS = [
     youtubeSources: [
       { id: 'I0kytvnHG-Q', label: 'Official MV' },
       { id: 'O7L0zAGtV4g', label: 'English Ver. (If I Could Draw Life)' },
+      { id: 'eNtCc8zOYTA', label: 'Live · Budokan' },
     ],
     lrclib: {
       artist: 'YOASOBI',
@@ -260,6 +279,7 @@ export const SONGS = [
     youtubeSources: [
       { id: '2-c0DFt6vK4', label: 'Official MV' },
       { id: 'wUX7HfulJPI', label: 'English Ver. (Mister)' },
+      { id: 'FHxUZlaKCTs', label: 'Live · Asia Tour Seoul' },
     ],
     lrclib: { artist: 'YOASOBI', track: 'ミスター', fallbackQuery: 'YOASOBI ミスター' },
   },
@@ -274,6 +294,8 @@ export const SONGS = [
     youtubeSources: [
       { id: 'WQ6ePunO8uY', label: 'Official MV' },
       { id: '5ZRsVG5V2mw', label: 'English Ver. (Loving You)' },
+      { id: 'qtQmuFuifzs', label: 'Live · ROCK IN JAPAN 2022' },
+      { id: 'tY9mvxt8vWw', label: 'Live · Tokyo Dome' },
     ],
     lrclib: { artist: 'YOASOBI', track: '好きだ', fallbackQuery: 'YOASOBI 好きだ' },
   },
@@ -288,6 +310,8 @@ export const SONGS = [
     youtubeSources: [
       { id: '3eytpBOkOFA', label: 'Official MV' },
       { id: 'C7p1RIksKp8', label: 'English Ver. (The Blessing)' },
+      { id: 'KPK23K7ipVo', label: 'Live · ARENA TOUR 2023' },
+      { id: 'wPNCj5AfHWY', label: 'Live · CDTV' },
     ],
     lrclib: { artist: 'YOASOBI', track: '祝福', fallbackQuery: 'YOASOBI 祝福' },
   },
@@ -301,7 +325,10 @@ export const SONGS = [
     year: 2023,
     accent: '#f97316',
     accentSoft: 'rgba(249, 115, 22, 0.15)',
-    youtubeSources: [{ id: 'Av3xaZkVpJs', label: 'Official MV' }],
+    youtubeSources: [
+      { id: 'Av3xaZkVpJs', label: 'Official MV' },
+      { id: 'Av_ap5UDOAE', label: 'Live · CDTV' },
+    ],
     lrclib: { artist: 'YOASOBI', track: 'アドベンチャー', fallbackQuery: 'YOASOBI アドベンチャー' },
   },
   {
@@ -315,6 +342,7 @@ export const SONGS = [
     youtubeSources: [
       { id: '7G0ovtPqHnI', label: 'Official MV' },
       { id: 'q-y_AV2appc', label: 'English Ver. (manimani)' },
+      { id: 'TK7OUrjPIQo', label: 'Live · Asia Tour Seoul' },
     ],
     lrclib: { id: 15810027, artist: 'YOASOBI', track: '海のまにまに', fallbackQuery: 'YOASOBI 海のまにまに' },
   },
@@ -329,6 +357,9 @@ export const SONGS = [
     youtubeSources: [
       { id: '0yoM7ETNPIY', label: 'Official MV' },
       { id: 'TFnE2jAofyo', label: 'English Ver. (Seventeen)' },
+      { id: 'qyhs1hXzHXE', label: 'Live · ZEPP TOUR 2024' },
+      { id: 'ky8XXmCrdko', label: 'Live · Tokyo Dome' },
+      { id: 'cfjBo41Pyhc', label: 'Live · Wembley Arena' },
     ],
     lrclib: { artist: 'YOASOBI', track: 'セブンティーン', fallbackQuery: 'YOASOBI セブンティーン' },
   },
@@ -343,6 +374,9 @@ export const SONGS = [
     youtubeSources: [
       { id: 'ZRtdQ81jPUQ', label: 'Official MV' },
       { id: 'RkjSfZ30GM4', label: 'English Ver. (Idol)' },
+      { id: 'IvMFMA89Yi8', label: 'Live · Tokyo Dome' },
+      { id: 'c9kyYxSfS-A', label: 'Live · Clockenflap Hong Kong' },
+      { id: 'RzXTe-QfWTw', label: 'Live · ARENA TOUR 2023' },
     ],
     lrclib: { id: 35957313, artist: 'YOASOBI', track: 'アイドル', fallbackQuery: 'YOASOBI アイドル' },
   },
@@ -357,6 +391,7 @@ export const SONGS = [
     youtubeSources: [
       { id: 'OIBODIPC_8Y', label: 'Official MV' },
       { id: 'ZxRQjB8-KOQ', label: 'English Ver. (The Brave)' },
+      { id: 'fMRGsM1mPP4', label: 'Live · Clockenflap Hong Kong' },
     ],
     lrclib: { artist: 'YOASOBI', track: '勇者', fallbackQuery: 'YOASOBI 勇者' },
   },
@@ -371,6 +406,8 @@ export const SONGS = [
     youtubeSources: [
       { id: 'shZyg5VFI1Y', label: 'Official MV' },
       { id: '01x2NNFGtl8', label: 'English Ver.' },
+      { id: 'hTi3eMbDt2Q', label: 'Live · Clockenflap Hong Kong' },
+      { id: '27kuWS21j0c', label: 'Live · Asia Tour Seoul' },
     ],
     lrclib: { artist: 'YOASOBI', track: 'Biri-Biri', fallbackQuery: 'YOASOBI Biri-Biri' },
   },
@@ -387,6 +424,7 @@ export const SONGS = [
     youtubeSources: [
       { id: 'GWDzKel_vuQ', label: 'Official MV' },
       { id: 'IMjVFBNmKiA', label: 'English Ver. (On the Stage)' },
+      { id: 'REfW9POtXzw', label: 'Live · Tokyo Dome' },
     ],
     lrclib: { artist: 'YOASOBI', track: '舞台に立って', fallbackQuery: 'YOASOBI 舞台に立って' },
   },
@@ -401,6 +439,7 @@ export const SONGS = [
     youtubeSources: [
       { id: 'Jj1_mfUzjOs', label: 'Official MV' },
       { id: 'tEelcVZ4Q7Y', label: 'English Ver.' },
+      { id: '8ZN40f8R7eg', label: 'Live · Tokyo Dome' },
     ],
     lrclib: { artist: 'YOASOBI', track: 'UNDEAD', fallbackQuery: 'YOASOBI UNDEAD' },
   },
@@ -412,7 +451,11 @@ export const SONGS = [
     year: 2024,
     accent: '#94a3b8',
     accentSoft: 'rgba(148, 163, 184, 0.18)',
-    youtubeSources: [{ id: 'sJ-2X3rHtXw', label: 'Official MV' }],
+    youtubeSources: [
+      { id: 'sJ-2X3rHtXw', label: 'Official MV' },
+      { id: 'bWmBf__1wv8', label: 'Live · Tokyo Dome' },
+      { id: 'BybOGhyJO5M', label: 'Live · Wembley Arena' },
+    ],
     lrclib: { artist: 'YOASOBI', track: 'モノトーン', fallbackQuery: 'YOASOBI モノトーン' },
   },
   {
@@ -426,6 +469,7 @@ export const SONGS = [
     youtubeSources: [
       { id: 'HRlW6yZo6Kc', label: 'Official MV' },
       { id: 'p-wrt8cXi3s', label: 'English Ver.' },
+      { id: 'VRM6bxuw1mY', label: 'Live · Tokyo Dome' },
     ],
     lrclib: { artist: 'YOASOBI', track: 'New me', fallbackQuery: 'YOASOBI New me' },
   },
@@ -442,6 +486,8 @@ export const SONGS = [
     youtubeSources: [
       { id: 'ZfR_FP_7w00', label: 'Official MV' },
       { id: 'yfC8neD5UCQ', label: 'English Ver.' },
+      { id: '1fFuHOoWJ5g', label: 'Live · Asia Tour Seoul' },
+      { id: 'gE9ybY9aLxQ', label: 'Live · CENTRAL 2026' },
     ],
     lrclib: { artist: 'YOASOBI', track: 'PLAYERS', fallbackQuery: 'YOASOBI PLAYERS' },
   },
@@ -467,7 +513,11 @@ export const SONGS = [
     year: 2025,
     accent: '#e11d48',
     accentSoft: 'rgba(225, 29, 72, 0.15)',
-    youtubeSources: [{ id: 'GuIkxXiVHps', label: 'Official MV' }],
+    youtubeSources: [
+      { id: 'GuIkxXiVHps', label: 'Official MV' },
+      { id: 'Id73ldMVW34', label: 'Live · ZOZO Marine Stadium' },
+      { id: 'SmPePOjIBVo', label: 'Live · CDTV' },
+    ],
     lrclib: { artist: 'YOASOBI', track: '劇上', fallbackQuery: 'YOASOBI 劇上' },
   },
 
@@ -511,6 +561,7 @@ export const SONGS = [
     youtubeSources: [
       { id: 'EjaQdBcF6K4', label: 'Official MV' },
       { id: 'kM6KGbHyEJA', label: 'English Ver. (Orion)' },
+      { id: '67dqkyZXwd4', label: 'Live · Wembley Arena' },
     ],
     lrclib: { artist: 'YOASOBI', track: 'オリオン', fallbackQuery: 'YOASOBI オリオン' },
   },
@@ -522,7 +573,10 @@ export const SONGS = [
     year: 2026,
     accent: '#f472b6',
     accentSoft: 'rgba(244, 114, 182, 0.15)',
-    youtubeSources: [{ id: 'qwYhKlY4Tx0', label: 'Official MV' }],
+    youtubeSources: [
+      { id: 'qwYhKlY4Tx0', label: 'Official MV' },
+      { id: 'SyZQVKoWznM', label: 'Live · Tokyo Dome' },
+    ],
     lrclib: { artist: 'YOASOBI', track: '咲き誇れ', fallbackQuery: 'YOASOBI 咲き誇れ' },
   },
   {
@@ -533,7 +587,10 @@ export const SONGS = [
     year: 2026,
     accent: '#f97316',
     accentSoft: 'rgba(249, 115, 22, 0.15)',
-    youtubeSources: [{ id: 'K52lKbQymHg', label: 'Official MV' }],
+    youtubeSources: [
+      { id: 'K52lKbQymHg', label: 'Official MV' },
+      { id: '1n-iLgXo9aY', label: 'Live · Asia Tour Seoul' },
+    ],
     lrclib: { artist: 'YOASOBI', track: 'KILLA', fallbackQuery: 'YOASOBI KILLA' },
   },
 

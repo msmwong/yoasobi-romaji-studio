@@ -27,3 +27,34 @@ test('Lilas pinned starter is スパークル with FIRST TAKE alternate', () => 
     ['q4CbHfW3Ji8', 'iMYj4IqPGq4', 'eBA3AzSVxBg'],
   );
 });
+
+test('YOASOBI concert/live alternate sources from official channel', () => {
+  const yoasobi = SONGS.filter((s) => s.artist === 'YOASOBI');
+  const live = yoasobi.flatMap((s) =>
+    s.youtubeSources.filter((v) => v.label.startsWith('Live')).map((v) => ({ song: s.id, ...v })),
+  );
+  // 44 live sources across 28 songs (Live playlist + CDTV, checked 2026-12-29)
+  assert.equal(live.length, 44);
+  assert.equal(new Set(live.map((v) => v.song)).size, 28);
+  // No duplicate video ids anywhere in the catalog
+  const allIds = SONGS.flatMap((s) => s.youtubeSources.map((v) => v.id));
+  assert.equal(new Set(allIds).size, allIds.length);
+  // Spot checks: Hong Kong Clockenflap + Tokyo Dome versions exist
+  const idol = SONGS.find((s) => s.id === 'idol');
+  assert.ok(idol.youtubeSources.some((v) => v.id === 'c9kyYxSfS-A' && v.label.includes('Clockenflap')));
+  const gunjou = SONGS.find((s) => s.id === 'gunjou');
+  assert.equal(gunjou.youtubeSources.filter((v) => v.label.startsWith('Live')).length, 3);
+  // Single-line-source songs got their own live versions (not a neighbour's)
+  for (const [id, vid] of [
+    ['adventure', 'Av_ap5UDOAE'],
+    ['monotone', 'bWmBf__1wv8'],
+    ['gekijou', 'Id73ldMVW34'],
+    ['sakihokore', 'SyZQVKoWznM'],
+    ['killa', '1n-iLgXo9aY'],
+  ]) {
+    const song = SONGS.find((s) => s.id === id);
+    assert.ok(song.youtubeSources.some((v) => v.id === vid), `${id} missing ${vid}`);
+  }
+  // Official MV stays the default (first) source for featured songs
+  assert.equal(gunjou.youtubeSources[0].label, 'Official MV');
+});
